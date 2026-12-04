@@ -8,6 +8,26 @@
 - Добавлена документация: `README.md`, `docs/README.md`,
   `docs/COLLECTORS.md`, `docs/DATA_SCHEMA.md`, `requirements.txt`.
 
+### Added
+
+- `export_catalog_desk.py` — экспорт локальных выгрузок в формат
+  **Catalog Desk Export v2** (`collection_mode: api-snapshot`): нормализация
+  цен, разбивка по категориям, `manifest.json` с SHA-256. Контрольный прогон
+  из 9 сетей: **263 107 товаров, 1 397 файлов**; импорт в схему `catalog-desk`
+  прошёл без ошибок.
+- `docs/INTEGRATION_CATALOG_DESK.md` — контракт, таблица SAP, команды экспорта
+  и импорта, ограничения снимка.
+
+### Fixed
+
+- `tvoydom_collect.py`: `price` теперь текущая цена, `old_price` — обычная,
+  `promo_price` — акционная. Раньше `old_price` ошибочно получал
+  `discountPrice`, из-за чего в базу попадала перевёрнутая пара цен.
+  Добавлены `regular_price`, `brand`, `barcodes`, `uom`, `available_shops`.
+- `tvoydom_collect.py`: режим `EXPORT_ONLY=1` больше не зависит от сети и
+  работает только по кешу; пустой sitemap в обычном режиме теперь даёт
+  явную ошибку, а не молчаливый пустой сбор.
+
 ## 2026-11-27 — `2ce4d03` «Парсеры grocery: Глобус и Ашан»
 
 ### Added

@@ -39,6 +39,10 @@ __pycache__/
 verno_auth.json
 verno_goods_cache.jsonl
 
+# выгрузки для Catalog Desk (генерируются export_catalog_desk.py)
+catalog_desk_out/
+catalog_desk_incoming/
+
 # данные прогонов
 *_products.json
 *_done.json

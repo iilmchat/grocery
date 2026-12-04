@@ -53,6 +53,7 @@
 | Всем | [`docs/README.md`](docs/README.md) — хаб документации |
 | Пользователям | [`docs/COLLECTORS.md`](docs/COLLECTORS.md) — как запускать и что ждать от каждого сборщика |
 | Разработчикам | [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md) — формат выходных JSON |
+| Интеграция | [`docs/INTEGRATION_CATALOG_DESK.md`](docs/INTEGRATION_CATALOG_DESK.md) — поставка в Catalog Desk |
 | История версий | [`CHANGELOG.md`](CHANGELOG.md) |
 
 ---
@@ -190,6 +191,28 @@ python make_export_5ka.py
 
 Поля `raw_text` в таком экспорте синтезируются из карточки, а не копируются
 из DOM — это ограничение текущего сборщика.
+
+---
+
+## Экспорт в Catalog Desk
+
+`export_catalog_desk.py` превращает локальные `*_products.json` в снимки
+**Catalog Desk Export v2** (`collection_mode: api-snapshot`): цены приводятся
+к общему виду «текущая / обычная / акционная», товары раскладываются по
+верхнеуровневым категориям, рядом пишется `manifest.json` с SHA-256 файлов.
+
+```bash
+python export_catalog_desk.py
+# → catalog_desk_out/<chain>/<категория>-<hash>.json + manifest.json
+
+# сразу в приёмную папку Catalog Desk
+python export_catalog_desk.py --out D:\Temp\catalog-desk\_incoming
+```
+
+Импорт на стороне Catalog Desk описан в
+[`docs/INTEGRATION_CATALOG_DESK.md`](docs/INTEGRATION_CATALOG_DESK.md).
+Контрольный прогон 04.12.2026: **263 107 товаров, 1 397 файлов** из 9 сетей;
+импорт в схему `catalog-desk` проходит без ошибок (см. раздел документации).
 
 ---
 

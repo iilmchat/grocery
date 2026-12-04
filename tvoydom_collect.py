@@ -72,12 +72,18 @@ def walk(slug):
 
 
 def main():
-    sections = get_sections()
-    start = int(os.environ.get("START_INDEX", "0"))
-    end = int(os.environ.get("END_INDEX", str(len(sections))))
-    sections = sections[start:end]
     export_only = os.environ.get("EXPORT_ONLY") == "1"
-    print(f"[sections] {len(sections)} (index {start}:{end})", flush=True)
+    if export_only:
+        sections = []
+        print("[sections] экспорт только из кеша", flush=True)
+    else:
+        sections = get_sections()
+        if not sections:
+            raise RuntimeError("sitemap-sections.xml не вернул разделы — сбор остановлен")
+        start = int(os.environ.get("START_INDEX", "0"))
+        end = int(os.environ.get("END_INDEX", str(len(sections))))
+        sections = sections[start:end]
+        print(f"[sections] {len(sections)} (index {start}:{end})", flush=True)
 
     goods = {}
     cache_f = None if export_only else open(CACHE, "a", encoding="utf-8")
@@ -113,6 +119,14 @@ def main():
     out = []
     for cid, c in goods.items():
         photo = c.get("photo") or {}
+        # В карточке API `price` — обычная цена, `discountPrice` — цена по акции.
+        # В выгрузке приводим к общей схеме: price = текущая, old_price = обычная.
+        regular = c.get("price")
+        promo = c.get("discountPrice")
+        if promo is not None and regular is not None and promo < regular:
+            current, old = promo, regular
+        else:
+            current, old, promo = regular, None, None
         out.append({
             "retailer": "tvoydom",
             "product_id": str(cid),
@@ -122,10 +136,16 @@ def main():
             "category_slug": None,
             "url": c.get("url"),
             "image_url": (BASE + photo["path"]) if photo.get("path") else None,
-            "price": c.get("price"),
-            "old_price": c.get("discountPrice"),
+            "price": current,
+            "old_price": old,
+            "regular_price": regular,
+            "promo_price": promo,
             "discount": c.get("discount"),
+            "brand": c.get("brand"),
+            "barcodes": c.get("barcodes") or [],
+            "uom": c.get("measure"),
             "in_stock": bool(c.get("canBuy")),
+            "available_shops": c.get("availableShops"),
             "stock_limit": c.get("ecomFilialStock"),
             "rating": c.get("rating"),
             "scraped_at": now,
