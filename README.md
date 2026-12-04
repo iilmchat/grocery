@@ -32,7 +32,7 @@
 | **Чижик** | [`chizhik_collect.py`](chizhik_collect.py) | API `/delivery/api`, store `HBBN` | 3 231 | ✅ |
 | **Перекрёсток** | [`perekrestok_collect_v2.py`](perekrestok_collect_v2.py) | DOM + Camoufox, persistent-профиль | 2 754 | 🟡 капча |
 | **Пятёрочка** | [`pyaterochka_collect_v2.py`](pyaterochka_collect_v2.py) | DOM + Camoufox, persistent-профиль | 2 142 | 🟡 капча |
-| **Верный** | [`verno_collect.py`](verno_collect.py) | API приложения (JWT + `delivery_token`) | 4 466 в магазине | ✅ нужна SMS-авторизация |
+| **Верный** | [`verno_collect.py`](verno_collect.py) | API приложения (JWT + `delivery_token`) | 4 320 в магазине | ✅ нужна SMS-авторизация |
 | **Магнит** | [`magnit_collect.py`](magnit_collect.py) | Webgate API сайта `magnit.ru`, без авторизации | 21 126 | ✅ |
 | **Твой дом** | [`tvoydom_collect.py`](tvoydom_collect.py) | внутренний API `tvoydom.ru/api/internal/catalog/` | 44 094 | ✅ |
 
@@ -211,7 +211,7 @@ python export_catalog_desk.py --out D:\Temp\catalog-desk\_incoming
 
 Импорт на стороне Catalog Desk описан в
 [`docs/INTEGRATION_CATALOG_DESK.md`](docs/INTEGRATION_CATALOG_DESK.md).
-Контрольный прогон 04.12.2026: **263 107 товаров, 1 397 файлов** из 9 сетей;
+Контрольный прогон 04.12.2026: **267 468 товаров, 1 403 файла** из 9 сетей;
 импорт в схему `catalog-desk` проходит без ошибок (см. раздел документации).
 
 ---
@@ -243,7 +243,7 @@ python export_catalog_desk.py --out D:\Temp\catalog-desk\_incoming
   `https://app.verno-dostavka.ru/api3/`, который требует токен, получаемый
   только после подтверждения телефона по SMS; токены создаёт
   `verno_login.py`. Цены привязаны к выбранному в приложении магазину —
-  в контрольной выгрузке 4 466 товаров с ценами. Общий индекс каталога —
+  в контрольной выгрузке 4 320 товаров с ценами. Общий индекс каталога —
   31 367 товаров, но без цены в конкретном магазине они в выгрузку не попадают.
   Адрес `verny.ru`, фигурировавший в предыдущих выводах как «недоступный», к сети
   отношения не имеет (таймаут TCP). Подробности — в

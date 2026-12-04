@@ -87,16 +87,19 @@ CHAIN_SPECS: dict[str, dict] = {
 
 
 def to_price(value) -> float | None:
-    """Привести цену к float; пустые строки и мусор → None."""
+    """Привести цену к float; пустые строки, мусор и неположительные → None."""
     if value is None or value == "":
         return None
     if isinstance(value, (int, float)):
-        return float(value)
-    text = str(value).replace("\u00a0", "").replace(" ", "").replace(",", ".")
-    try:
-        return float(text)
-    except ValueError:
-        return None
+        price = float(value)
+    else:
+        text = str(value).replace("\u00a0", "").replace(" ", "").replace(",", ".")
+        try:
+            price = float(text)
+        except ValueError:
+            return None
+    # 0 ₽ — это отсутствие цены, а не бесплатный товар.
+    return price if price > 0 else None
 
 
 def prices_for(mode: str, item: dict) -> tuple[float | None, float | None, float | None]:
@@ -142,6 +145,10 @@ def category_label(item: dict) -> str:
 def top_category(item: dict) -> str:
     path = category_path(item)
     if path:
+        # «Акции» — витрина, а не раздел каталога: берём следующий уровень,
+        # иначе тысячи товаров разных категорий сливаются в один файл.
+        if path[0] == "Акции" and len(path) > 1:
+            return path[1]
         return path[0]
     return str(
         item.get("category_name")

@@ -192,6 +192,14 @@ def main():
         p = prices.get(pid) or {}
         price = p.get("with_sale")
         old = p.get("price_for_unit")
+        unit = g.get("unit")
+        # Весовые товары API отдаёт в рублях за грамм; в выгрузке — за килограмм.
+        if unit == "г":
+            if price is not None:
+                price = round(price * 1000, 2)
+            if old is not None:
+                old = round(old * 1000, 2)
+            unit = "кг"
         out.append({
             "retailer": "verny",
             "product_id": pid,
@@ -203,6 +211,7 @@ def main():
             "image_url": g.get("main_image"),
             "price": price,
             "old_price": old if old and price and old > price else None,
+            "uom": unit,
             "in_stock": bool(stocks.get(pid)),
             "stock_limit": stocks.get(pid),
             "scraped_at": now,
