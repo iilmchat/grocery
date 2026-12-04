@@ -207,11 +207,21 @@ python export_catalog_desk.py
 
 # сразу в приёмную папку Catalog Desk
 python export_catalog_desk.py --out D:\Temp\catalog-desk\_incoming
+
+# справочники категорий для сетей с числовыми ID (Магнит, Твой дом)
+python build_category_names.py --chain magnit
+python build_category_names.py --chain tvoydom
 ```
+
+`build_category_names.py` создаёт `category_names_<chain>.json`; экспортёр
+читает их автоматически и заменяет числовые ID на названия. Магнит: 278 ID
+из 279 (устаревший `119555` → «Прочее»). Твой дом: 502 раздела из 558,
+в категории хранится полный путь, в файлы товары раскладываются по 28
+верхнеуровневым разделам. Без файлов экспорт работает по-старому.
 
 Импорт на стороне Catalog Desk описан в
 [`docs/INTEGRATION_CATALOG_DESK.md`](docs/INTEGRATION_CATALOG_DESK.md).
-Контрольный прогон 04.12.2026: **267 468 товаров, 1 403 файла** из 9 сетей;
+Контрольный прогон 04.12.2026: **267 468 товаров, 867 файлов** из 9 сетей;
 импорт в схему `catalog-desk` проходит без ошибок (см. раздел документации).
 
 ---

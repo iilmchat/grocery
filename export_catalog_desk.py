@@ -123,6 +123,25 @@ def prices_for(mode: str, item: dict) -> tuple[float | None, float | None, float
     return current, regular, promo
 
 
+# Сети, у которых категории в выгрузке — числовые ID. Справочники создаёт
+# build_category_names.py; без файла экспорт работает как раньше.
+CATEGORY_NAME_FILES = {
+    "magnit": BASE_DIR / "category_names_magnit.json",
+    "tvoydom": BASE_DIR / "category_names_tvoydom.json",
+}
+_CATEGORY_NAMES: dict[str, dict[str, str]] = {}
+
+
+def category_names(chain: str) -> dict[str, str]:
+    if chain not in _CATEGORY_NAMES:
+        path = CATEGORY_NAME_FILES.get(chain)
+        names: dict[str, str] = {}
+        if path and path.exists():
+            names = json.loads(path.read_text(encoding="utf-8"))
+        _CATEGORY_NAMES[chain] = names
+    return _CATEGORY_NAMES[chain]
+
+
 def category_path(item: dict) -> list[str]:
     path = item.get("category_path")
     if isinstance(path, list):
@@ -134,12 +153,16 @@ def category_label(item: dict) -> str:
     path = category_path(item)
     if path:
         return " / ".join(path)
-    return str(
+    raw = str(
         item.get("category_name")
         or item.get("category_slug")
         or item.get("category_id")
         or "каталог"
     )
+    names = category_names(str(item.get("retailer") or ""))
+    if names and raw.isdigit():
+        return names.get(raw, "Прочее")
+    return raw
 
 
 def top_category(item: dict) -> str:
@@ -150,12 +173,10 @@ def top_category(item: dict) -> str:
         if path[0] == "Акции" and len(path) > 1:
             return path[1]
         return path[0]
-    return str(
-        item.get("category_name")
-        or item.get("category_slug")
-        or item.get("category_id")
-        or "каталог"
-    )
+    label = category_label(item)
+    # Справочник Магнита/Твоего дома может хранить полный путь
+    # «Продукты / Вино»: в файл кладём по верхнему уровню, как у category_path.
+    return label.split(" / ")[0] if " / " in label else label
 
 
 def slugify(value: str) -> str:
