@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grocery.local/contracts/product-details/v1/retailers/perekrestok.schema.json",
+  "title": "Perekrestok retailer payload v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["retailer_key", "source_price_mapping", "source_record", "category_slug"],
+  "properties": {
+    "retailer_key": { "const": "perekrestok" },
+    "source_price_mapping": { "$ref": "../common.schema.json#/$defs/sourcePriceMapping" },
+    "source_record": { "$ref": "../common.schema.json#/$defs/rawRecord" },
+    "category_slug": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "badge": { "type": ["string", "null"], "maxLength": 300 },
+    "price_range_as_collected": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max", "role"],
+          "properties": {
+            "min": {
+              "anyOf": [
+                { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+                { "type": "null" }
+              ]
+            },
+            "max": {
+              "anyOf": [
+                { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+                { "type": "null" }
+              ]
+            },
+            "role": { "const": "unreconciled" }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "dom_price_candidates": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+      "maxItems": 20
+    },
+    "x5_family": { "type": "boolean", "const": true }
+  }
+}

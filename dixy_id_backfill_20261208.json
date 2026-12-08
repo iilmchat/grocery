@@ -1,0 +1,925 @@
+{
+  "date": "2026-12-08T11:01:51.498882",
+  "restored": 153,
+  "skipped": 0,
+  "mapping": [
+    {
+      "url": "https://dixy.ru/product/voda-pitevaya-svyatoy-istochnik-gazirovannaya-15l-tst0047252/",
+      "url_code": "tst0047252",
+      "product_id": "ЦТ0047252",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/voda-pitevaya-svyatoy-istochnik-negazirovannaya-15l-tst0047251/",
+      "url_code": "tst0047251",
+      "product_id": "ЦТ0047251",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/voda-pitevaya-senejskaya-gazirovannaya-15l-tst0046867/",
+      "url_code": "tst0046867",
+      "product_id": "ЦТ0046867",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/voda-pitevaya-senejskaya-negazirovannaya-15l-tst0046868/",
+      "url_code": "tst0046868",
+      "product_id": "ЦТ0046868",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/voda-pitevaya-svyatoy-istochnik-negazirovannaya-05l-tst0040252/",
+      "url_code": "tst0040252",
+      "product_id": "ЦТ0040252",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/voda-pitevaya-piligrim-lednikovaya-talaya-negazirovannaya-05l-tst0040414/",
+      "url_code": "tst0040414",
+      "product_id": "ЦТ0040414",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/voda-shishkin-les-pitevaya-negazirovannaya-cport-04l-tst0020865/",
+      "url_code": "tst0020865",
+      "product_id": "ЦТ0020865",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/voda-edelveys-mineralnaya-gazirovannaya-15l-tst0043947/",
+      "url_code": "tst0043947",
+      "product_id": "ЦТ0043947",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/mineralnaya-voda-borjomi-pet-05l-tst0020861/",
+      "url_code": "tst0020861",
+      "product_id": "ЦТ0020861",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/napitok-schweppes-bitter-lemon-silnogazirovannyy-033-l-tst0043604/",
+      "url_code": "tst0043604",
+      "product_id": "ЦТ0043604",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/energeticheskiy-napitok-burn-originalnyy-0449l-tst0039779/",
+      "url_code": "tst0039779",
+      "product_id": "ЦТ0039779",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/yaytso-kurinoe-okskoe-stolovoe-s1-10sht-tst0034515/",
+      "url_code": "tst0034515",
+      "product_id": "ЦТ0034515",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/yaytso-kurinoe-okskoe-otbornoe-s0-10sht-tst0034516/",
+      "url_code": "tst0034516",
+      "product_id": "ЦТ0034516",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/slivki-ultrapasterizovannye-prostokvashino-20-bzmj-200-g-tst0038767/",
+      "url_code": "tst0038767",
+      "product_id": "ЦТ0038767",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/kefir-prostokvashino-25-930ml-tst0028202/",
+      "url_code": "tst0028202",
+      "product_id": "ЦТ0028202",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/syrok-glazirovannyy-arostagrokompleks-v-temnom-shokolade-26-50g-tst0027791/",
+      "url_code": "tst0027791",
+      "product_id": "ЦТ0027791",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/slivki-sterilizovannye-domik-v-derevne-10-480g-tst0002983/",
+      "url_code": "tst0002983",
+      "product_id": "ЦТ0002983",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/desert-tvorojnyy-vzbityy-chudo-klubnika-zemlyanika-4-100g-tst0000999/",
+      "url_code": "tst0000999",
+      "product_id": "ЦТ0000999",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/syrok-glazirovannyy-prostokvashino-shokolad-23-40g-tst0045590/",
+      "url_code": "tst0045590",
+      "product_id": "ЦТ0045590",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/slivki-sterilizovannye-domik-v-derevne-20-480g-tst0027102/",
+      "url_code": "tst0027102",
+      "product_id": "ЦТ0027102",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/moloko-sterilizovannoe-agusha-32-s-3-let-500g-tst0037760/",
+      "url_code": "tst0037760",
+      "product_id": "ЦТ0037760",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/bioyogurt-pitevoy-tema-malina-i-shipovnik-28-210g-tst0038192/",
+      "url_code": "tst0038192",
+      "product_id": "ЦТ0038192",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/moloko-tema-detskoe-ultrapasterizovannoe-32-200ml-tst0027977/",
+      "url_code": "tst0027977",
+      "product_id": "ЦТ0027977",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/mayonez-sloboda-provansal-67-800ml-tst0045065/",
+      "url_code": "tst0045065",
+      "product_id": "ЦТ0045065",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/mayonez-sloboda-olivkovyy-67-400ml-tst0044712/",
+      "url_code": "tst0044712",
+      "product_id": "ЦТ0044712",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/mayonez-sloboda-olivkovyy-67-800ml-tst0044024/",
+      "url_code": "tst0044024",
+      "product_id": "ЦТ0044024",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/moloko-yarmolprod-25-1l-pasterizovannoe-tst0018257/",
+      "url_code": "tst0018257",
+      "product_id": "ЦТ0018257",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/mayonez-moskovskiy-provansal-klassicheskiy-67-200ml-tst0027566/",
+      "url_code": "tst0027566",
+      "product_id": "ЦТ0027566",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/mayonez-makheev-provansal-s-limonnym-sokom-67-370ml-tst0040573/",
+      "url_code": "tst0040573",
+      "product_id": "ЦТ0040573",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/kefir-yarmolprod-32-05l-tst0018237/",
+      "url_code": "tst0018237",
+      "product_id": "ЦТ0018237",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/slivki-yarmolprod-obereje-10-500g-tst0018271/",
+      "url_code": "tst0018271",
+      "product_id": "ЦТ0018271",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/moloko-yarmolprod-32-1l-pasterizovannoe-tst0018268/",
+      "url_code": "tst0018268",
+      "product_id": "ЦТ0018268",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/smetana-vologjanka-18-240g-tst0018391/",
+      "url_code": "tst0018391",
+      "product_id": "ЦТ0018391",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sous-heinzkhaynts-chesnochnyy-dp-200g-tst0047137/",
+      "url_code": "tst0047137",
+      "product_id": "ЦТ0047137",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/kefir-vologjanka-1-1kg-tst0022686/",
+      "url_code": "tst0022686",
+      "product_id": "ЦТ0022686",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/biotvorog-tema-grusha-4-95-g-tst0028204/",
+      "url_code": "tst0028204",
+      "product_id": "ЦТ0028204",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/bifidok-yarmolprod-32-500ml-tst0018266/",
+      "url_code": "tst0018266",
+      "product_id": "ЦТ0018266",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/kefir-vologjanka-1-470g-tst0035974/",
+      "url_code": "tst0035974",
+      "product_id": "ЦТ0035974",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/kefir-yarmolprod-obezjirennyy-01-500-ml-tst0022682/",
+      "url_code": "tst0022682",
+      "product_id": "ЦТ0022682",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/moloko-vologjanka-4-470ml-toplenoe-pasterizovannoe-tst0018375/",
+      "url_code": "tst0018375",
+      "product_id": "ЦТ0018375",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/morojenoe-talosto-klassicheskaya-venetsiya-plombir-vanilnyy-450g-tst0034435/",
+      "url_code": "tst0034435",
+      "product_id": "ЦТ0034435",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/morojenoe-filevskaya-lakomka-slivochnoe-shokoladnaya-glazur-90g-tst0046408/",
+      "url_code": "tst0046408",
+      "product_id": "ЦТ0046408",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/slivki-vologjanka-10-470g-tst0018389/",
+      "url_code": "tst0018389",
+      "product_id": "ЦТ0018389",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/baton-nareznoy-kolomenskoe-narezka-400g-tst0030784/",
+      "url_code": "tst0030784",
+      "product_id": "ЦТ0030784",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/lavash-armyanskiy-tonkiy-360g-tst0025734/",
+      "url_code": "tst0025734",
+      "product_id": "ЦТ0025734",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/baton-kolomenskiy-pshenichnyy-s-otrubyami-narezka-300g-tst0030782/",
+      "url_code": "tst0030782",
+      "product_id": "ЦТ0030782",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khleb-kolomenskiy-borodinskiy-s-koriandrom-polovinka-200g-tst0030781/",
+      "url_code": "tst0030781",
+      "product_id": "ЦТ0030781",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khleb-aromatnyy-narezka-400g-tst0030788/",
+      "url_code": "tst0030788",
+      "product_id": "ЦТ0030788",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sushka-krokha-s-makom-200g-tst0002146/",
+      "url_code": "tst0002146",
+      "product_id": "ЦТ0002146",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/plyushka-kolomenskoe-moskovskaya-150g-tst0030790/",
+      "url_code": "tst0030790",
+      "product_id": "ЦТ0030790",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khlebtsy-molodtsy-fitnes-liniya-tselnozernovye-100g-tst0039957/",
+      "url_code": "tst0039957",
+      "product_id": "ЦТ0039957",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/baton-serpukhovkhleb-nareznoy-narezka-380g-tst0019915/",
+      "url_code": "tst0019915",
+      "product_id": "ЦТ0019915",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/bulochka-khlebozavod-28-kremiko-s-kremom-i-izyumom-100g-tst0002299/",
+      "url_code": "tst0002299",
+      "product_id": "ЦТ0002299",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/keks-russkiy-biskvit-mramornyy-225g-tst0040080/",
+      "url_code": "tst0040080",
+      "product_id": "ЦТ0040080",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khleb-khlebozavod-28-ukrainskiy-novyy-polovina-340g-tst0033900/",
+      "url_code": "tst0033900",
+      "product_id": "ЦТ0033900",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khleb-khlebopek-dneprovskiy-narezka-600g-tst0036345/",
+      "url_code": "tst0036345",
+      "product_id": "ЦТ0036345",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/baranki-lyubimye-traditsii-sdobnye-s-makom-300g-tst0001368/",
+      "url_code": "tst0001368",
+      "product_id": "ЦТ0001368",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/baton-atrus-nareznoy-450-g-tst0018322/",
+      "url_code": "tst0018322",
+      "product_id": "ЦТ0018322",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/baton-obninskiy-khk-podmoskovnyy-380g-tst0016701/",
+      "url_code": "tst0016701",
+      "product_id": "ЦТ0016701",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/bublik-tulskiy-khk-ukrainskiy-200g-tst0043374/",
+      "url_code": "tst0043374",
+      "product_id": "ЦТ0043374",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/izdelie-khlebobulochnoe-vengerka-s-yablokami-80g-tst0037429/",
+      "url_code": "tst0037429",
+      "product_id": "ЦТ0037429",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/kruassan-khlebopek-smolensk-s-varenoy-sgushchenkoy-50g-tst0039532/",
+      "url_code": "tst0039532",
+      "product_id": "ЦТ0039532",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/kruassany-atrus-nejnye-so-sgushchennym-molokom-006-kg-tst0018382/",
+      "url_code": "tst0018382",
+      "product_id": "ЦТ0018382",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/lepeshka-atrus-chesnochnaya-s-syrom-100-g-tst0018350/",
+      "url_code": "tst0018350",
+      "product_id": "ЦТ0018350",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/palochki-voljskiy-pekar-syrnye-65g-tst0016762/",
+      "url_code": "tst0016762",
+      "product_id": "ЦТ0016762",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/pletenka-smolensk-osobaya-300g-tst0036337/",
+      "url_code": "tst0036337",
+      "product_id": "ЦТ0036337",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/rulet-voljskiy-pekar-s-makovoy-nachinkoy-200-g-tst0016773/",
+      "url_code": "tst0016773",
+      "product_id": "ЦТ0016773",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sdoba-voljskiy-pekar-yantarnaya-100-g-tst0016781/",
+      "url_code": "tst0016781",
+      "product_id": "ЦТ0016781",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sloyka-klinskiy-khk-s-syrom-90g-tst0033517/",
+      "url_code": "tst0033517",
+      "product_id": "ЦТ0033517",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sloyka-serpukhovkhleb-s-makom-100g-tst0019918/",
+      "url_code": "tst0019918",
+      "product_id": "ЦТ0019918",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sloyka-khz-1-fantaziya-s-klubnikoy-60-g-tst0044178/",
+      "url_code": "tst0044178",
+      "product_id": "ЦТ0044178",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khleb-obninskiy-khk-stolichnyy-yodirovannyy-podovyy-700g-tst0016670/",
+      "url_code": "tst0016670",
+      "product_id": "ЦТ0016670",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khleb-pshenichnyy-obninskiy-khk-400g-tst0047087/",
+      "url_code": "tst0047087",
+      "product_id": "ЦТ0047087",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khleb-tulskiy-khk-orlovskiy-narezka-620g-tst0043395/",
+      "url_code": "tst0043395",
+      "product_id": "ЦТ0043395",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khleb-khz-1-8-zlakov-200g-tst0020325/",
+      "url_code": "tst0020325",
+      "product_id": "ЦТ0020325",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khleb-khz-1-zalesskiy-380g-tst0020329/",
+      "url_code": "tst0020329",
+      "product_id": "ЦТ0020329",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khlebobulochnoe-izdelie-smolensk-smolenskaya-narezka-400g-tst0036352/",
+      "url_code": "tst0036352",
+      "product_id": "ЦТ0036352",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khlebtsy-obninskiy-khk-doktorskie-200-g-tst0016666/",
+      "url_code": "tst0016666",
+      "product_id": "ЦТ0016666",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/chipsy-lays-smetana-i-luk-140g-tst0044994/",
+      "url_code": "tst0044994",
+      "product_id": "ЦТ0044994",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/chipsy-kartofelnye-lays-so-vkusom-syra-140g-tst0044992/",
+      "url_code": "tst0044992",
+      "product_id": "ЦТ0044992",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/finiki-sushenye-v-upakovke-200-g-tst0024102/",
+      "url_code": "tst0024102",
+      "product_id": "ЦТ0024102",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/palochkikrendelki-lorenz-saltletts-solenye-125g-tst0042137/",
+      "url_code": "tst0042137",
+      "product_id": "ЦТ0042137",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/krendeli-lorenz-saltletts-premium-baked-s-solyu-150-g-tst0042138/",
+      "url_code": "tst0042138",
+      "product_id": "ЦТ0042138",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/chipsy-khrustyashchiy-kartofel-so-vkusom-syra-160g-tst0026500/",
+      "url_code": "tst0026500",
+      "product_id": "ЦТ0026500",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/syr-karat-drujba-plavlenyy-45-90g-tst0039597/",
+      "url_code": "tst0039597",
+      "product_id": "ЦТ0039597",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/syr-plavlenyy-hochland-slivochnyy-55-400g-tst0017738/",
+      "url_code": "tst0017738",
+      "product_id": "ЦТ0017738",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sosiski-yadrena-kopot-klassicheskie-420g-tst0047282/",
+      "url_code": "tst0047282",
+      "product_id": "ЦТ0047282",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/govyadina-tushenaya-yoshkar-ola-vysshiy-sort-325g-tst0035761/",
+      "url_code": "tst0035761",
+      "product_id": "ЦТ0035761",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/karbonad-egorevskaya-po-egorevski-v-narezke-115g-tst0003174/",
+      "url_code": "tst0003174",
+      "product_id": "ЦТ0003174",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/pasta-nutella-orekhovaya-s-dobavleniem-kakao-350g-tst0042910/",
+      "url_code": "tst0042910",
+      "product_id": "ЦТ0042910",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/vafli-akulchev-venskie-myagkie-s-abrikosom-100g-tst0039981/",
+      "url_code": "tst0039981",
+      "product_id": "ЦТ0039981",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/konfety-rotfront-batonchiki-250g-tst0023694/",
+      "url_code": "tst0023694",
+      "product_id": "ЦТ0023694",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/shokolad-babaevskiy-temnyy-s-pomadno-slivochnoy-nachinkoy-50g-tst0015160/",
+      "url_code": "tst0015160",
+      "product_id": "ЦТ0015160",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/konditerskoe-izdelie-choco-pie-180g-tst0000656/",
+      "url_code": "tst0000656",
+      "product_id": "ЦТ0000656",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/vafli-venskie-akulchev-so-sgushchenkoy-100g-tst0039982/",
+      "url_code": "tst0039982",
+      "product_id": "ЦТ0039982",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/marmelad-jevatelnyy-bon-pari-zabavnyy-medvejonok-so-vkusom-fruktov-75g-tst0035080/",
+      "url_code": "tst0035080",
+      "product_id": "ЦТ0035080",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/karamel-rot-front-limonchiki-250g-tst0023680/",
+      "url_code": "tst0023680",
+      "product_id": "ЦТ0023680",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/marmelad-fruittella-zmei-xxl-jevatelnyy-70g-tst0026818/",
+      "url_code": "tst0026818",
+      "product_id": "ЦТ0026818",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/tort-vafelnyy-kolomenskiy-shokoladnitsa-s-arakhisom-400g-tst0017342/",
+      "url_code": "tst0017342",
+      "product_id": "ЦТ0017342",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/shokolad-alpen-gold-molochnyy-kapuchino-80g-tst0042894/",
+      "url_code": "tst0042894",
+      "product_id": "ЦТ0042894",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/batonchik-vafelnyy-kinder-happy-hippo-s-nachinkoy-iz-moloka-i-kakao-1035g-tst0042992/",
+      "url_code": "tst0042992",
+      "product_id": "ЦТ0042992",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/zefir-sharmel-udarnitsa-v-shokolade-kofeynyy-250-g-tst0001688/",
+      "url_code": "tst0001688",
+      "product_id": "ЦТ0001688",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/karamel-chupa-chups-ekzotik-tropik-12g-tst0030634/",
+      "url_code": "tst0030634",
+      "product_id": "ЦТ0030634",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/nabor-konditerskikh-izdeliy-lyubimye-s-detstva-501g-tst0043095/",
+      "url_code": "tst0043095",
+      "product_id": "ЦТ0043095",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/nabor-shokoladnykh-konfet-ferrero-rocher-300-g-tst0043080/",
+      "url_code": "tst0043080",
+      "product_id": "ЦТ0043080",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/pechene-konti-super-kontik-so-sgushchennym-molokom-100g-tst0039363/",
+      "url_code": "tst0039363",
+      "product_id": "ЦТ0039363",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/pechene-biskvitnoe-wagon-wheels-s-sufle-220g-tst0020695/",
+      "url_code": "tst0020695",
+      "product_id": "ЦТ0020695",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/pechene-biskvitnoe-wagon-wheels-s-sufle-i-djemom-2286g-tst0042047/",
+      "url_code": "tst0042047",
+      "product_id": "ЦТ0042047",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/rulet-russkiy-biskvit-varenaya-sgushchenka-300g-tst0040106/",
+      "url_code": "tst0040106",
+      "product_id": "ЦТ0040106",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/rulet-cheremushki-sdobnaya-osoba-s-makovoy-nachinkoy-400g-tst0038682/",
+      "url_code": "tst0038682",
+      "product_id": "ЦТ0038682",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/shokolad-alpen-gold-molochnyy-arakhis-i-khlopya-80g-tst0042895/",
+      "url_code": "tst0042895",
+      "product_id": "ЦТ0042895",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/shokolad-temnyy-babaevskiy-s-shokoladnoy-nachinkoy-50g-tst0015158/",
+      "url_code": "tst0015158",
+      "product_id": "ЦТ0015158",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/lazanya-zolotoy-petushok-myasnaya-zamorojennaya-370g-tst0044594/",
+      "url_code": "tst0044594",
+      "product_id": "ЦТ0044594",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/chay-mayskiy-otbornyy-v-paketikakh-25sht-tst0015845/",
+      "url_code": "tst0015845",
+      "product_id": "ЦТ0015845",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/chay-akbar-gold-v-paketikakh-25sht-tst0021581/",
+      "url_code": "tst0021581",
+      "product_id": "ЦТ0021581",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/chay-zelenyy-ahmad-tea-s-jasminom-25-pak-tst0027924/",
+      "url_code": "tst0027924",
+      "product_id": "ЦТ0027924",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/muka-pshenichnaya-makfa-vysshiy-sort-2kg-tst0035253/",
+      "url_code": "tst0035253",
+      "product_id": "ЦТ0035253",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/makaronnye-izdeliya-makfa-vitki-450g-tst0046806/",
+      "url_code": "tst0046806",
+      "product_id": "ЦТ0046806",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sup-maggi-goryachaya-krujka-kurinaya-s-sukharikami-19g-tst0026733/",
+      "url_code": "tst0026733",
+      "product_id": "ЦТ0026733",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sol-pishchevaya-vysshiy-sortpervyy-sort-pomol-1-1-kg-tst0044186/",
+      "url_code": "tst0044186",
+      "product_id": "ЦТ0044186",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sol-povarennaya-pishchevaya-ekstramelkaya-v-assortimente-1kg-tst0001667/",
+      "url_code": "tst0001667",
+      "product_id": "ЦТ0001667",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/makaronnye-izdeliya-maltagliati-spaghetti-004-450g-tst0021284/",
+      "url_code": "tst0021284",
+      "product_id": "ЦТ0021284",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/maslo-podsolnechnoe-sloboda-rafinirovannoe-18-l-tst0039503/",
+      "url_code": "tst0039503",
+      "product_id": "ЦТ0039503",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/ris-mistral-kuban-kruglozernyy-900g-tst0042579/",
+      "url_code": "tst0042579",
+      "product_id": "ЦТ0042579",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/makaronnye-izdeliya-makfa-perya-lyubitelskie-450g-tst0046807/",
+      "url_code": "tst0046807",
+      "product_id": "ЦТ0046807",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/muka-pshenichnaya-pyshechka-vysshiy-sort-2kg-tst0044481/",
+      "url_code": "tst0044481",
+      "product_id": "ЦТ0044481",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/muka-uvelka-pshenichnaya-vysshiy-sort-2kg-tst0037862/",
+      "url_code": "tst0037862",
+      "product_id": "ЦТ0037862",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/krupa-mistral-grechnevaya-yadritsa-900g-tst0042599/",
+      "url_code": "tst0042599",
+      "product_id": "ЦТ0042599",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sol-ekstra-povarennaya-pishchevaya-500g-tst0031984/",
+      "url_code": "tst0031984",
+      "product_id": "ЦТ0031984",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/makaronnye-izdeliya-makfa-petushinye-grebeshki-450g-tst0046808/",
+      "url_code": "tst0046808",
+      "product_id": "ЦТ0046808",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/pyure-kartofelnoe-bystrogo-prigotovleniya-rollton-kurinyy-vkus-40g-tst0023259/",
+      "url_code": "tst0023259",
+      "product_id": "ЦТ0023259",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/pyure-kartofelnoe-rollton-s-sukharikami-40g-tst0023260/",
+      "url_code": "tst0023260",
+      "product_id": "ЦТ0023260",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/bulon-maggi-s-govyadinoy-na-kostochke-kubiki-72g-tst0018185/",
+      "url_code": "tst0018185",
+      "product_id": "ЦТ0018185",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/lapsha-bystrogo-prigotovleniya-doshirak-so-vkusom-svininy-90g-tst0045321/",
+      "url_code": "tst0045321",
+      "product_id": "ЦТ0045321",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/maslo-podsolnechnoe-altero-vitality-081l-tst0041098/",
+      "url_code": "tst0041098",
+      "product_id": "ЦТ0041098",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/vermishel-bystrogo-prigotovleniya-rollton-na-domashnem-bulone-s-govyadinoy-60g-tst0045106/",
+      "url_code": "tst0045106",
+      "product_id": "ЦТ0045106",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/makaronnye-izdeliya-shebekinskie-babochki-400-350g-tst0001028/",
+      "url_code": "tst0001028",
+      "product_id": "ЦТ0001028",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sol-povarennaya-pishchevaya-ekstramelkaya-yodirovannaya-v-assortimente-1kg-tst0001666/",
+      "url_code": "tst0001666",
+      "product_id": "ЦТ0001666",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/varene-desertnoe-ekoprodukt-brusnika-325g-tst0028424/",
+      "url_code": "tst0028424",
+      "product_id": "ЦТ0028424",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/varene-desertnoe-ekoprodukt-chernika-325g-tst0001480/",
+      "url_code": "tst0001480",
+      "product_id": "ЦТ0001480",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/lapsha-bigbon-govyadina-s-tomatnym-sousom-s-bazilikom-85g-tst0037844/",
+      "url_code": "tst0037844",
+      "product_id": "ЦТ0037844",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/lapsha-biznes-menyu-s-tushenoy-govyadinoy-v-pryanom-souse-110g-tst0026504/",
+      "url_code": "tst0026504",
+      "product_id": "ЦТ0026504",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/malina-droblenaya-ekoprodukt-s-sakharom-320g-tst0028423/",
+      "url_code": "tst0028423",
+      "product_id": "ЦТ0028423",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/maslo-olivkovoe-maestro-de-oliva-extra-virgin-05l-tst0029495/",
+      "url_code": "tst0029495",
+      "product_id": "ЦТ0029495",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/med-abriko-tsvetochnyy-350g-tst0045834/",
+      "url_code": "tst0045834",
+      "product_id": "ЦТ0045834",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/med-abriko-tsvetochnyy-700g-tst0045835/",
+      "url_code": "tst0045835",
+      "product_id": "ЦТ0045835",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/myusli-ogo-zapechennye-s-orekhomtropicheskimi-fruktami-v-assortimente-350g-tst0001281/",
+      "url_code": "tst0001281",
+      "product_id": "ЦТ0001281",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/sakharnaya-pudra-mageta-100g-tst0026194/",
+      "url_code": "tst0026194",
+      "product_id": "ЦТ0026194",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/khlopya-lyubyatovo-kukuruznye-medovye-250g-tst0042378/",
+      "url_code": "tst0042378",
+      "product_id": "ЦТ0042378",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/krabovye-palochki-meridian-snejnyy-krab-okhlajdennye-200g-tst0035069/",
+      "url_code": "tst0035069",
+      "product_id": "ЦТ0035069",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/skumbriya-meridian-otvarnaya-v-jele-200-g-tst0034788/",
+      "url_code": "tst0034788",
+      "product_id": "ЦТ0034788",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/gorbusha-5-morey-naturalnaya-kuski-250g-tst0041114/",
+      "url_code": "tst0041114",
+      "product_id": "ЦТ0041114",
+      "method": "url_translit_tst_to_ct"
+    },
+    {
+      "url": "https://dixy.ru/product/skumbriya-v-masle-5-morey-240g-tst0041121/",
+      "url_code": "tst0041121",
+      "product_id": "ЦТ0041121",
+      "method": "url_translit_tst_to_ct"
+    }
+  ]
+}

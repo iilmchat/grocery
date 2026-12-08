@@ -1,0 +1,571 @@
+{
+  "contract": "grocery.product-details",
+  "schema_version": "1.0.0",
+  "collector_version": "0.1.0",
+  "retailer_key": "tvoydom",
+  "snapshot_id": "ec15954a-2755-4ae5-86eb-14f4ee9bca8f",
+  "collected_at": "2026-12-08T10:00:00+00:00",
+  "identity": {
+    "retailer_key": "tvoydom",
+    "external_product_id": "1000633",
+    "id_value_type": "string",
+    "additional_ids": [
+      {
+        "kind": "gtin",
+        "value": "4601234567893",
+        "value_type": "string",
+        "source_locator": {
+          "kind": "api_field",
+          "locator": "barcodes[0]",
+          "raw_value": "4601234567893"
+        }
+      }
+    ],
+    "gtin": {
+      "value": "4601234567893",
+      "format": "GTIN-13",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "barcodes[0]",
+        "raw_value": "4601234567893"
+      }
+    },
+    "source_url": "https://tvoydom.ru/catalog/1002884063/",
+    "identity_status": "verified",
+    "identity_evidence": [
+      {
+        "evidence_type": "api_field",
+        "locator": {
+          "kind": "api_field",
+          "locator": "identity.external_product_id",
+          "raw_value": "1000633"
+        },
+        "observed_value": "1000633",
+        "note": "ID taken directly from the source field"
+      }
+    ]
+  },
+  "store_context": {
+    "channel": "online",
+    "store_id": null,
+    "store_key_type": null,
+    "store_name": "Синтетический магазин",
+    "region": {
+      "code": "RU-KDA",
+      "name": "Краснодарский край",
+      "city": "Краснодар"
+    },
+    "price_zone": "synthetic",
+    "currency_context": "RUB",
+    "source_locator": {
+      "kind": "api_field",
+      "locator": "store context"
+    },
+    "evidence_refs": [
+      "ev_availability"
+    ]
+  },
+  "source": {
+    "source_url": "https://tvoydom.ru/catalog/1002884063/",
+    "fetched_at": "2026-12-08T09:59:58+00:00",
+    "retailer_key": "tvoydom",
+    "catalog_reference": {
+      "catalog_id": "7247",
+      "catalog_url": "https://tvoydom.ru/catalog/",
+      "category_path": [
+        "Бытовая техника",
+        "Техника для кухни",
+        "Чайники"
+      ],
+      "record_hash": "sha256:632308e9cea0c4a4136714806571de786c5e63e965c1a77e165dfdc13798b780",
+      "record_locator": {
+        "kind": "catalog_record",
+        "locator": "source row",
+        "raw_value": "{\"id\": 1000633, \"code\": \"1002884063\", \"name\": \"Чайник электрический Bork Home HS830 GG\", \"price\": 45000, \"discountPrice\": null, \"barcodes\": [\"4601234567893\"], \"canBuy\": true, \"availableShops\": 3}"
+      }
+    },
+    "record_locator": {
+      "kind": "api_field",
+      "locator": "source record",
+      "raw_value": "1000633"
+    },
+    "collector_version": "0.1.0",
+    "access_mode": "http_api",
+    "raw_evidence_refs": [
+      "raw_1"
+    ]
+  },
+  "product": {
+    "name": "Чайник электрический Bork Home HS830 GG",
+    "name_source_locator": {
+      "kind": "api_field",
+      "locator": "product.name",
+      "raw_value": "Чайник электрический Bork Home HS830 GG"
+    },
+    "name_evidence_refs": [
+      "ev_name"
+    ],
+    "brand": {
+      "state": "present",
+      "value": "Bork",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "product",
+        "raw_value": "Bork"
+      },
+      "evidence_refs": [
+        "ev_brand"
+      ]
+    },
+    "description": {
+      "state": "present",
+      "value": "Чайник электрический Bork Home HS830 GG — подробная карточка товара.",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "product",
+        "raw_value": "Чайник электрический Bork Home HS830 GG — подробная карточка товара."
+      },
+      "evidence_refs": [
+        "ev_name"
+      ]
+    },
+    "category": {
+      "state": "present",
+      "path": [
+        "Бытовая техника",
+        "Техника для кухни",
+        "Чайники"
+      ],
+      "leaf": "Чайники",
+      "retailer_category_ids": [
+        7247
+      ],
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "category",
+        "raw_value": "Бытовая техника > Техника для кухни > Чайники"
+      },
+      "evidence_refs": [
+        "ev_category"
+      ]
+    },
+    "composition": {
+      "state": "not_applicable"
+    },
+    "nutrition": {
+      "state": "not_applicable",
+      "basis": null,
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "nutrition"
+      }
+    },
+    "allergens": {
+      "state": "not_applicable",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "allergens"
+      }
+    },
+    "attributes": {
+      "state": "present",
+      "items": [
+        {
+          "name": "Мощность",
+          "value": "2200",
+          "unit": "Вт"
+        },
+        {
+          "name": "Объём",
+          "value": "1.7",
+          "unit": "л"
+        }
+      ],
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "attributes"
+      },
+      "evidence_refs": [
+        "ev_attributes"
+      ]
+    },
+    "packaging": {
+      "state": "present",
+      "net_content": {
+        "value": "1.7",
+        "unit": "l"
+      },
+      "units_per_pack": 1,
+      "package_type": "piece",
+      "weight_text": "1.7 л",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "packaging"
+      },
+      "evidence_refs": [
+        "ev_packaging"
+      ]
+    },
+    "reviews": {
+      "state": "present",
+      "rating_scale": 5,
+      "aspects": [],
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "reviews"
+      },
+      "evidence_refs": [
+        "ev_reviews"
+      ],
+      "rating": "4.5",
+      "count": 12
+    },
+    "materials": {
+      "state": "present",
+      "value": "Нержавеющая сталь, стекло, пластик.",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "product",
+        "raw_value": "Нержавеющая сталь, стекло, пластик."
+      },
+      "evidence_refs": [
+        "ev_materials"
+      ]
+    }
+  },
+  "price_observations": [
+    {
+      "observation_id": "po_regular",
+      "price_role": "regular",
+      "value": "45000.00",
+      "currency": "RUB",
+      "source_label": "Обычная цена",
+      "source_context": {
+        "page": "product_detail",
+        "component": "main_price",
+        "source_field": "regular",
+        "raw_text": "45000.00 ₽"
+      },
+      "evidence_type": "api_field",
+      "collected_at": "2026-12-08T10:00:00+00:00",
+      "association_status": "not_applicable",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "price.regular",
+        "raw_value": "45000.00"
+      },
+      "evidence_refs": [
+        "ev_price_regular"
+      ]
+    },
+    {
+      "observation_id": "po_current",
+      "price_role": "current",
+      "value": "45000.00",
+      "currency": "RUB",
+      "source_label": "Текущая цена",
+      "source_context": {
+        "page": "product_detail",
+        "component": "main_price",
+        "source_field": "current",
+        "raw_text": "45000.00 ₽"
+      },
+      "evidence_type": "api_field",
+      "collected_at": "2026-12-08T10:00:00+00:00",
+      "association_status": "not_applicable",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "price.current",
+        "raw_value": "45000.00"
+      },
+      "evidence_refs": [
+        "ev_price_current"
+      ]
+    }
+  ],
+  "condition_evidence": [],
+  "availability": {
+    "status": "available",
+    "source_status_text": "В наличии",
+    "orderable": true,
+    "quantity": "5",
+    "quantity_unit": "pcs",
+    "store_scope": "chain",
+    "source_locator": {
+      "kind": "api_field",
+      "locator": "availability",
+      "raw_value": "available"
+    },
+    "evidence_refs": [
+      "ev_availability"
+    ]
+  },
+  "assets": {
+    "state": "present",
+    "primary_asset_id": "img_1",
+    "images": [
+      {
+        "asset_id": "img_1",
+        "url": "https://tvoydom.ru/photos/100/288/1002884063/1002884063_01.jpg",
+        "role": "primary",
+        "position": 1,
+        "caption": "Чайник электрический Bork Home HS830 GG",
+        "alt": "Чайник электрический Bork Home HS830 GG",
+        "source_locator": {
+          "kind": "api_field",
+          "locator": "img[1]",
+          "raw_value": "https://tvoydom.ru/photos/100/288/1002884063/1002884063_01.jpg"
+        },
+        "evidence_refs": [
+          "ev_image_primary"
+        ]
+      },
+      {
+        "asset_id": "img_2",
+        "url": "https://tvoydom.ru/photos/100/288/1002884063/1002884063_02.jpg",
+        "role": "gallery",
+        "position": 2,
+        "caption": "Чайник электрический Bork Home HS830 GG — вид 2",
+        "alt": "Чайник электрический Bork Home HS830 GG",
+        "source_locator": {
+          "kind": "api_field",
+          "locator": "img[2]",
+          "raw_value": "https://tvoydom.ru/photos/100/288/1002884063/1002884063_02.jpg"
+        },
+        "evidence_refs": [
+          "ev_image_gallery_2"
+        ]
+      },
+      {
+        "asset_id": "img_3",
+        "url": "https://tvoydom.ru/photos/100/288/1002884063/1002884063_03.jpg",
+        "role": "gallery",
+        "position": 3,
+        "caption": "Чайник электрический Bork Home HS830 GG — вид 3",
+        "alt": "Чайник электрический Bork Home HS830 GG",
+        "source_locator": {
+          "kind": "api_field",
+          "locator": "img[3]",
+          "raw_value": "https://tvoydom.ru/photos/100/288/1002884063/1002884063_03.jpg"
+        },
+        "evidence_refs": [
+          "ev_image_gallery_3"
+        ]
+      }
+    ],
+    "documents": [],
+    "source_locator": {
+      "kind": "dom_selector",
+      "locator": "gallery",
+      "raw_value": "images"
+    },
+    "evidence_refs": [
+      "ev_image_primary"
+    ]
+  },
+  "retailer_payload": {
+    "retailer_key": "tvoydom",
+    "source_price_mapping": {
+      "source_currency": "RUB",
+      "source_amount_scale": "rubles",
+      "regular_field": "price",
+      "current_field": "discountPrice if lower else price",
+      "promo_field": "discountPrice",
+      "old_field": "price",
+      "loyalty_field": null,
+      "unit_price_field": "measure",
+      "range_fields": [],
+      "reconciliation": "documented"
+    },
+    "source_record": {
+      "id": 1000633,
+      "code": "1002884063",
+      "name": "Чайник электрический Bork Home HS830 GG",
+      "price": 45000,
+      "discountPrice": null,
+      "barcodes": [
+        "4601234567893"
+      ],
+      "canBuy": true,
+      "availableShops": 3
+    },
+    "code": "1002884063",
+    "section_id": 7247,
+    "barcodes": [
+      "4601234567893"
+    ],
+    "measure": "шт",
+    "discount": 0,
+    "regular_price": "45000.00",
+    "promo_price": null,
+    "available_shops": 3,
+    "stock_limit": 0,
+    "rating": {
+      "value": "4.5",
+      "max": 5,
+      "count": 12
+    }
+  },
+  "collection_status": "success",
+  "diagnostics": [],
+  "evidence": [
+    {
+      "evidence_id": "ev_identity",
+      "kind": "api_field",
+      "locator": "identity.external_product_id",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "1000633",
+      "content_hash": "sha256:00345351442656c26058730919753bb9c18b1fc08efd17f6d48f7438af1887d8"
+    },
+    {
+      "evidence_id": "ev_name",
+      "kind": "api_field",
+      "locator": "product.name",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Чайник электрический Bork Home HS830 GG",
+      "content_hash": "sha256:b00fc29f108497d34bb65d95d1f5e49906b639af455d6519ef4ab0904a201138"
+    },
+    {
+      "evidence_id": "ev_category",
+      "kind": "api_field",
+      "locator": "category",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Бытовая техника > Техника для кухни > Чайники",
+      "content_hash": "sha256:a81352e763c6b64aaf8e19c01b55195bbe10e71b77ff09a1a8fd165e453789c0"
+    },
+    {
+      "evidence_id": "ev_price_regular",
+      "kind": "api_field",
+      "locator": "price.regular",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "45000.00",
+      "content_hash": "sha256:07071a56646fe12c5d4a95551bc9d27045c0e241828b780462511b1c21f58d45"
+    },
+    {
+      "evidence_id": "ev_availability",
+      "kind": "api_field",
+      "locator": "availability",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "available",
+      "content_hash": "sha256:ddd9818abacfde7afed60c93129175401439367a77e69ea93e0ddb3bb38e0bd9"
+    },
+    {
+      "evidence_id": "ev_image_primary",
+      "kind": "dom_selector",
+      "locator": "img.primary",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "https://tvoydom.ru/photos/100/288/1002884063/1002884063_01.jpg",
+      "content_hash": "sha256:a9f8f2180182c896af123dbd0532bb10cd239d44e9a42a8b60267631e5bd17d8"
+    },
+    {
+      "evidence_id": "ev_image_gallery_2",
+      "kind": "dom_selector",
+      "locator": "img.gallery[1]",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "https://tvoydom.ru/photos/100/288/1002884063/1002884063_02.jpg",
+      "content_hash": "sha256:14814e75e37264a9a81b1baa23efb7e0e3f7642d511af98eb87c279ccf550f1f"
+    },
+    {
+      "evidence_id": "ev_image_gallery_3",
+      "kind": "dom_selector",
+      "locator": "img.gallery[2]",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "https://tvoydom.ru/photos/100/288/1002884063/1002884063_03.jpg",
+      "content_hash": "sha256:8bd86c48e8a7d90bce1c7ade5d4059f0792824f1ea1201624e0fa3d669d7e802"
+    },
+    {
+      "evidence_id": "ev_brand",
+      "kind": "api_field",
+      "locator": "product.brand",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Bork",
+      "content_hash": "sha256:2eee4075df2d42b9836bb863c5e48edea8fa91a0d4f4d22f470bbe7f35525bed"
+    },
+    {
+      "evidence_id": "ev_attributes",
+      "kind": "api_field",
+      "locator": "product.attributes",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "attributes table",
+      "content_hash": "sha256:dbada5e0d9763b891f2db2431d7a3295636ddbdda2d52e564af573ad093da123"
+    },
+    {
+      "evidence_id": "ev_materials",
+      "kind": "api_field",
+      "locator": "product.materials",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Нержавеющая сталь, стекло, пластик.",
+      "content_hash": "sha256:00b6c20283d90d13997a81058e0790daa4b75c4ee6e637c4156702979297c24d"
+    },
+    {
+      "evidence_id": "ev_price_current",
+      "kind": "api_field",
+      "locator": "price.current",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "45000.00",
+      "content_hash": "sha256:07071a56646fe12c5d4a95551bc9d27045c0e241828b780462511b1c21f58d45"
+    },
+    {
+      "evidence_id": "ev_condition",
+      "kind": "page_text",
+      "locator": "promo.condition",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Цена по карте лояльности",
+      "content_hash": "sha256:01adc00dd0fac050e1bc385e82c81f55f525cdf98769bd31baa06ccef6698443"
+    },
+    {
+      "evidence_id": "ev_reviews",
+      "kind": "api_field",
+      "locator": "reviews",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "rating block",
+      "content_hash": "sha256:285447ffbae3f4d3003256f3cccdc646cf0e1734acfc92939b5ec021a022fed9"
+    },
+    {
+      "evidence_id": "ev_packaging",
+      "kind": "api_field",
+      "locator": "packaging",
+      "source_url": "https://tvoydom.ru/catalog/1002884063/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "1.7 л",
+      "content_hash": "sha256:a4a2e7cb8601240a4c97897f4ae60fe5d26175e1ec8abc83a7273afc960f2636"
+    }
+  ],
+  "raw_evidence": [
+    {
+      "evidence_id": "raw_1",
+      "content_type": "application/json",
+      "content": "{\"id\": \"1000633\", \"retailer\": \"tvoydom\", \"synthetic\": true}",
+      "sha256": "sha256:0a7b538035bdd6223b8fc4a18d7a14e4f5ff2122a15aa2945ea65b19ea851473",
+      "byte_length": 59,
+      "truncated": false,
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "raw response excerpt"
+      },
+      "note": "Synthetic raw evidence excerpt; no cookies or headers."
+    }
+  ],
+  "integrity": {
+    "hash_algorithm": "sha256",
+    "canonicalization": "grocery-json-c14n-v1",
+    "excluded_paths": [
+      "$.integrity.snapshot_hash"
+    ],
+    "snapshot_hash": "sha256:802e7a0d6bfdcb26fc79e7a436cc5899f8336670b9013df2928a5083ea51d724"
+  }
+}

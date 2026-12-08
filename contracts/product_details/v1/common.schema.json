@@ -1,0 +1,1411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grocery.local/contracts/product-details/v1/common.schema.json",
+  "title": "Grocery product details common definitions v1",
+  "$defs": {
+    "retailerKey": {
+      "type": "string",
+      "enum": [
+        "auchan",
+        "chizhik",
+        "dixy",
+        "globus",
+        "magnit",
+        "perekrestok",
+        "pyaterochka",
+        "tvoydom",
+        "verny"
+      ]
+    },
+    "presenceState": {
+      "type": "string",
+      "enum": [
+        "present",
+        "missing_in_source",
+        "unknown",
+        "not_applicable",
+        "not_extracted",
+        "extraction_error"
+      ]
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(?:Z|[+-][0-2][0-9]:[0-5][0-9])$",
+      "maxLength": 64
+    },
+    "decimalString": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?$",
+      "maxLength": 40
+    },
+    "positiveDecimalString": {
+      "type": "string",
+      "pattern": "^(?!0(?:\\.0{1,6})?$)(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?$",
+      "maxLength": 40
+    },
+    "moneyString": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?$",
+      "maxLength": 32
+    },
+    "positiveMoneyString": {
+      "type": "string",
+      "pattern": "^(?!0(?:\\.0{1,6})?$)(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?$",
+      "maxLength": 32
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 2048
+    },
+    "sha256Hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "currency": {
+      "type": "string",
+      "enum": ["RUB"]
+    },
+    "sourceLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "locator"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "api_field",
+            "json_ld",
+            "dom_selector",
+            "meta_tag",
+            "page_text",
+            "url_path",
+            "catalog_record",
+            "computed",
+            "manual_fixture",
+            "other"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "raw_value": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "evidenceType": {
+      "type": "string",
+      "enum": [
+        "structured_data",
+        "api_field",
+        "dom_text",
+        "meta_tag",
+        "page_text",
+        "computed",
+        "catalog_record",
+        "manual_fixture",
+        "other"
+      ]
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^ev_[A-Za-z0-9_.:-]{1,80}$"
+      },
+      "maxItems": 50
+    },
+    "rawEvidenceRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^raw_[A-Za-z0-9_.:-]{1,80}$"
+      },
+      "maxItems": 20
+    },
+    "fieldText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "#/$defs/presenceState" },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50000
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "present" } },
+            "required": ["state"]
+          },
+          "then": {
+            "required": ["value"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing_in_source",
+                  "unknown",
+                  "not_applicable",
+                  "not_extracted",
+                  "extraction_error"
+                ]
+              }
+            },
+            "required": ["state"]
+          },
+          "then": {
+            "not": { "required": ["value"] }
+          }
+        }
+      ]
+    },
+    "fieldStringList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "#/$defs/presenceState" },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "maxItems": 200
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "present" } },
+            "required": ["state"]
+          },
+          "then": { "required": ["values"] }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing_in_source",
+                  "unknown",
+                  "not_applicable",
+                  "not_extracted",
+                  "extraction_error"
+                ]
+              }
+            },
+            "required": ["state"]
+          },
+          "then": { "not": { "required": ["values"] } }
+        }
+      ]
+    },
+    "categoryField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "#/$defs/presenceState" },
+        "path": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "maxItems": 40
+        },
+        "leaf": {
+          "type": ["string", "null"],
+          "maxLength": 500
+        },
+        "retailer_category_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": ["string", "integer"] },
+          "maxItems": 40
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "present" } },
+            "required": ["state"]
+          },
+          "then": { "required": ["path"] }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing_in_source",
+                  "unknown",
+                  "not_applicable",
+                  "not_extracted",
+                  "extraction_error"
+                ]
+              }
+            },
+            "required": ["state"]
+          },
+          "then": {
+            "not": { "required": ["path"] }
+          }
+        }
+      ]
+    },
+    "nutritionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "amount": { "$ref": "#/$defs/decimalString" },
+        "unit": { "type": ["string", "null"], "maxLength": 32 }
+      }
+    },
+    "nutritionField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "#/$defs/presenceState" },
+        "basis": {
+          "type": ["string", "null"],
+          "enum": ["per_100g", "per_100ml", "per_portion", "per_pack", "unknown", null]
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nutritionItem" },
+          "maxItems": 100
+        },
+        "energy": {
+          "type": "object",
+          "additionalProperties": false,
+          "anyOf": [
+            { "required": ["kcal"] },
+            { "required": ["kj"] }
+          ],
+          "properties": {
+            "kcal": { "$ref": "#/$defs/decimalString" },
+            "kj": { "$ref": "#/$defs/decimalString" }
+          }
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "present" } },
+            "required": ["state"]
+          },
+          "then": {
+            "anyOf": [
+              { "required": ["items"] },
+              {
+                "required": ["energy"],
+                "properties": { "energy": { "type": "object" } }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing_in_source",
+                  "unknown",
+                  "not_applicable",
+                  "not_extracted",
+                  "extraction_error"
+                ]
+              }
+            },
+            "required": ["state"]
+          },
+          "then": {
+            "not": { "anyOf": [{ "required": ["items"] }, { "required": ["energy"] }] }
+          }
+        }
+      ]
+    },
+    "attributeItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "value": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "unit": { "type": ["string", "null"], "maxLength": 32 }
+      }
+    },
+    "attributesField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "#/$defs/presenceState" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/attributeItem" },
+          "maxItems": 200
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "present" } },
+            "required": ["state"]
+          },
+          "then": { "required": ["items"] }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing_in_source",
+                  "unknown",
+                  "not_applicable",
+                  "not_extracted",
+                  "extraction_error"
+                ]
+              }
+            },
+            "required": ["state"]
+          },
+          "then": { "not": { "required": ["items"] } }
+        }
+      ]
+    },
+    "allergensField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "#/$defs/presenceState" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "maxItems": 100
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "present" } },
+            "required": ["state"]
+          },
+          "then": { "required": ["items"] }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing_in_source",
+                  "unknown",
+                  "not_applicable",
+                  "not_extracted",
+                  "extraction_error"
+                ]
+              }
+            },
+            "required": ["state"]
+          },
+          "then": { "not": { "required": ["items"] } }
+        }
+      ]
+    },
+    "netContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "$ref": "#/$defs/positiveDecimalString" },
+        "unit": {
+          "type": "string",
+          "enum": ["g", "kg", "ml", "l", "pcs", "m", "m2", "other"]
+        }
+      }
+    },
+    "packagingField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "#/$defs/presenceState" },
+        "net_content": {
+          "anyOf": [
+            { "$ref": "#/$defs/netContent" },
+            { "type": "null" }
+          ]
+        },
+        "units_per_pack": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "package_type": {
+          "type": ["string", "null"],
+          "enum": ["piece", "weight", "weight_by_piece", "unknown", null]
+        },
+        "weight_text": {
+          "type": ["string", "null"],
+          "maxLength": 200
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "present" } },
+            "required": ["state"]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": ["net_content"],
+                "properties": { "net_content": { "type": "object" } }
+              },
+              {
+                "required": ["weight_text"],
+                "properties": { "weight_text": { "type": "string" } }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing_in_source",
+                  "unknown",
+                  "not_applicable",
+                  "not_extracted",
+                  "extraction_error"
+                ]
+              }
+            },
+            "required": ["state"]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                { "required": ["net_content"] },
+                { "required": ["units_per_pack"] },
+                { "required": ["weight_text"] }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "reviewAspect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "rating": { "$ref": "#/$defs/decimalString" },
+        "count": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "reviewsField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "#/$defs/presenceState" },
+        "rating": {
+          "anyOf": [{ "$ref": "#/$defs/decimalString" }, { "type": "null" }]
+        },
+        "rating_scale": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 100
+        },
+        "count": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "aspects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/reviewAspect" },
+          "maxItems": 100
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "present" } },
+            "required": ["state"]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": ["rating"],
+                "properties": { "rating": { "type": "string" } }
+              },
+              {
+                "required": ["count"],
+                "properties": { "count": { "type": "integer" } }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing_in_source",
+                  "unknown",
+                  "not_applicable",
+                  "not_extracted",
+                  "extraction_error"
+                ]
+              }
+            },
+            "required": ["state"]
+          },
+          "then": {
+            "not": { "anyOf": [{ "required": ["rating"] }, { "required": ["count"] }] }
+          }
+        }
+      ]
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "brand",
+        "description",
+        "category",
+        "composition",
+        "nutrition",
+        "allergens",
+        "attributes",
+        "packaging",
+        "reviews"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "name_source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "name_evidence_refs": { "$ref": "#/$defs/evidenceRefs" },
+        "brand": { "$ref": "#/$defs/fieldText" },
+        "description": { "$ref": "#/$defs/fieldText" },
+        "manufacturer_code": { "$ref": "#/$defs/fieldText" },
+        "country_of_origin": { "$ref": "#/$defs/fieldText" },
+        "shelf_life": { "$ref": "#/$defs/fieldText" },
+        "storage_conditions": { "$ref": "#/$defs/fieldText" },
+        "category": { "$ref": "#/$defs/categoryField" },
+        "composition": { "$ref": "#/$defs/fieldText" },
+        "materials": { "$ref": "#/$defs/fieldText" },
+        "nutrition": { "$ref": "#/$defs/nutritionField" },
+        "allergens": { "$ref": "#/$defs/allergensField" },
+        "attributes": { "$ref": "#/$defs/attributesField" },
+        "packaging": { "$ref": "#/$defs/packagingField" },
+        "reviews": { "$ref": "#/$defs/reviewsField" }
+      }
+    },
+    "imageAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "url", "role", "position", "source_locator"],
+      "properties": {
+        "asset_id": { "type": "string", "pattern": "^img_[A-Za-z0-9_.:-]{1,80}$" },
+        "url": { "$ref": "#/$defs/url" },
+        "role": {
+          "type": "string",
+          "enum": ["primary", "gallery", "thumbnail", "other"]
+        },
+        "position": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "caption": { "type": ["string", "null"], "maxLength": 1000 },
+        "alt": { "type": ["string", "null"], "maxLength": 1000 },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "documentAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "url", "media_type", "source_locator"],
+      "properties": {
+        "asset_id": { "type": "string", "pattern": "^doc_[A-Za-z0-9_.:-]{1,80}$" },
+        "url": { "$ref": "#/$defs/url" },
+        "media_type": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "caption": { "type": ["string", "null"], "maxLength": 1000 },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "assetsField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "#/$defs/presenceState" },
+        "primary_asset_id": {
+          "type": ["string", "null"],
+          "pattern": "^img_[A-Za-z0-9_.:-]{1,80}$"
+        },
+        "images": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/imageAsset" },
+          "maxItems": 200
+        },
+        "documents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/documentAsset" },
+          "maxItems": 100
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "present" } },
+            "required": ["state"]
+          },
+          "then": {
+            "required": ["primary_asset_id", "images"],
+            "properties": {
+              "primary_asset_id": { "type": "string" },
+              "images": { "minItems": 1 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "missing_in_source",
+                  "unknown",
+                  "not_applicable",
+                  "not_extracted",
+                  "extraction_error"
+                ]
+              }
+            },
+            "required": ["state"]
+          },
+          "then": {
+            "not": { "required": ["primary_asset_id"] },
+            "properties": {
+              "images": { "maxItems": 0 }
+            }
+          }
+        }
+      ]
+    },
+    "validityInterval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from"],
+      "properties": {
+        "from": { "$ref": "#/$defs/timestamp" },
+        "to": { "$ref": "#/$defs/timestamp" },
+        "timezone": { "type": ["string", "null"], "maxLength": 64 }
+      }
+    },
+    "priceUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["price_per"],
+      "properties": {
+        "price_per": {
+          "type": "string",
+          "enum": ["item", "kg", "100g", "l", "100ml", "m", "m2", "pack", "portion", "other"]
+        },
+        "label": { "type": ["string", "null"], "maxLength": 200 }
+      }
+    },
+    "bundleQuantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "$ref": "#/$defs/positiveDecimalString" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 32 }
+      }
+    },
+    "sourceContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page"],
+      "properties": {
+        "page": {
+          "type": "string",
+          "enum": ["product_detail", "catalog_card", "catalog_api", "structured_data", "other"]
+        },
+        "component": { "type": ["string", "null"], "maxLength": 200 },
+        "source_field": { "type": ["string", "null"], "maxLength": 200 },
+        "raw_text": { "type": ["string", "null"], "maxLength": 2000 }
+      }
+    },
+    "priceObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id",
+        "price_role",
+        "value",
+        "currency",
+        "source_label",
+        "source_context",
+        "evidence_type",
+        "collected_at",
+        "association_status",
+        "source_locator"
+      ],
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "pattern": "^po_[A-Za-z0-9_.:-]{1,80}$"
+        },
+        "price_role": {
+          "type": "string",
+          "enum": [
+            "regular",
+            "current",
+            "promo",
+            "loyalty",
+            "subscription",
+            "special_condition",
+            "unit_price",
+            "old_price",
+            "bundle",
+            "unknown"
+          ]
+        },
+        "value": { "$ref": "#/$defs/positiveMoneyString" },
+        "currency": { "$ref": "#/$defs/currency" },
+        "source_label": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "source_context": { "$ref": "#/$defs/sourceContext" },
+        "evidence_type": { "$ref": "#/$defs/evidenceType" },
+        "collected_at": { "$ref": "#/$defs/timestamp" },
+        "validity": {
+          "anyOf": [
+            { "$ref": "#/$defs/validityInterval" },
+            { "type": "null" }
+          ]
+        },
+        "condition_ref": {
+          "type": ["string", "null"],
+          "pattern": "^cond_[A-Za-z0-9_.:-]{1,80}$"
+        },
+        "association_status": {
+          "type": "string",
+          "enum": ["linked", "unlinked", "ambiguous", "not_applicable"]
+        },
+        "unit": {
+          "anyOf": [{ "$ref": "#/$defs/priceUnit" }, { "type": "null" }]
+        },
+        "bundle_quantity": {
+          "anyOf": [{ "$ref": "#/$defs/bundleQuantity" }, { "type": "null" }]
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "association_status": { "const": "linked" } },
+            "required": ["association_status"]
+          },
+          "then": {
+            "required": ["condition_ref"],
+            "properties": { "condition_ref": { "type": "string" } }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "association_status": {
+                "enum": ["unlinked", "ambiguous", "not_applicable"]
+              }
+            },
+            "required": ["association_status"]
+          },
+          "then": {
+            "properties": { "condition_ref": { "type": "null" } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "price_role": { "const": "unit_price" } },
+            "required": ["price_role"]
+          },
+          "then": { "required": ["unit"] }
+        }
+      ]
+    },
+    "conditionEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "condition_id",
+        "condition_type",
+        "text",
+        "association_status",
+        "evidence_type",
+        "collected_at",
+        "source_locator"
+      ],
+      "properties": {
+        "condition_id": {
+          "type": "string",
+          "pattern": "^cond_[A-Za-z0-9_.:-]{1,80}$"
+        },
+        "condition_type": {
+          "type": "string",
+          "enum": [
+            "loyalty_card",
+            "quantity_threshold",
+            "subscription",
+            "membership",
+            "coupon",
+            "time_window",
+            "bundle",
+            "special_condition",
+            "other"
+          ]
+        },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "normalized": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "min_quantity": { "$ref": "#/$defs/positiveDecimalString" },
+                "unit": { "type": ["string", "null"], "maxLength": 32 },
+                "discount_percent": { "$ref": "#/$defs/decimalString" },
+                "loyalty_program": { "type": ["string", "null"], "maxLength": 200 },
+                "ends_at": { "$ref": "#/$defs/timestamp" }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "association_status": {
+          "type": "string",
+          "enum": ["linked", "unlinked", "ambiguous"]
+        },
+        "linked_observation_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^po_[A-Za-z0-9_.:-]{1,80}$"
+          },
+          "maxItems": 50
+        },
+        "evidence_type": { "$ref": "#/$defs/evidenceType" },
+        "collected_at": { "$ref": "#/$defs/timestamp" },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "association_status": { "const": "linked" } },
+            "required": ["association_status"]
+          },
+          "then": {
+            "required": ["linked_observation_ids"],
+            "properties": { "linked_observation_ids": { "minItems": 1 } }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "association_status": { "enum": ["unlinked", "ambiguous"] }
+            },
+            "required": ["association_status"]
+          },
+          "then": {
+            "properties": { "linked_observation_ids": { "maxItems": 0 } }
+          }
+        }
+      ]
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "store_scope"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "not_available",
+            "unknown",
+            "not_applicable",
+            "not_extracted",
+            "error"
+          ]
+        },
+        "source_status_text": { "type": ["string", "null"], "maxLength": 1000 },
+        "orderable": { "type": ["boolean", "null"] },
+        "quantity": {
+          "anyOf": [{ "$ref": "#/$defs/decimalString" }, { "type": "null" }]
+        },
+        "quantity_unit": { "type": ["string", "null"], "maxLength": 32 },
+        "store_scope": {
+          "type": "string",
+          "enum": ["store", "region", "chain", "unknown"]
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "storeContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["channel", "currency_context"],
+      "properties": {
+        "channel": {
+          "type": "string",
+          "enum": ["online", "offline", "delivery", "pickup", "unknown"]
+        },
+        "store_id": { "type": ["string", "null"], "maxLength": 200 },
+        "store_key_type": {
+          "type": ["string", "null"],
+          "enum": ["sap", "store_code", "uuid", "slug", "internal_id", "unknown", null]
+        },
+        "store_name": { "type": ["string", "null"], "maxLength": 500 },
+        "region": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": { "type": ["string", "null"], "maxLength": 32 },
+                "name": { "type": ["string", "null"], "maxLength": 300 },
+                "city": { "type": ["string", "null"], "maxLength": 300 }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "price_zone": { "type": ["string", "null"], "maxLength": 200 },
+        "currency_context": { "$ref": "#/$defs/currency" },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "additionalIdentifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "value", "value_type", "source_locator"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "sku",
+            "plu",
+            "ean",
+            "gtin",
+            "upc",
+            "manufacturer_code",
+            "url_slug",
+            "internal_id",
+            "other"
+          ]
+        },
+        "value": { "type": ["string", "integer"] },
+        "value_type": { "type": "string", "enum": ["string", "integer"] },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "note": { "type": ["string", "null"], "maxLength": 500 }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "value": { "type": "string" } },
+            "required": ["value"]
+          },
+          "then": { "properties": { "value_type": { "const": "string" } } }
+        },
+        {
+          "if": {
+            "properties": { "value": { "type": "integer" } },
+            "required": ["value"]
+          },
+          "then": { "properties": { "value_type": { "const": "integer" } } }
+        }
+      ]
+    },
+    "gtin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "format", "source_locator"],
+      "properties": {
+        "value": { "type": "string", "pattern": "^[0-9]{8,14}$" },
+        "format": {
+          "type": "string",
+          "enum": ["GTIN-8", "GTIN-12", "GTIN-13", "GTIN-14", "EAN-8", "EAN-13", "UPC-A", "unknown"]
+        },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" }
+      }
+    },
+    "identityEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_type", "locator"],
+      "properties": {
+        "evidence_type": { "$ref": "#/$defs/evidenceType" },
+        "locator": { "$ref": "#/$defs/sourceLocator" },
+        "observed_value": { "type": ["string", "integer", "null"] },
+        "note": { "type": ["string", "null"], "maxLength": 1000 }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retailer_key",
+        "external_product_id",
+        "id_value_type",
+        "additional_ids",
+        "gtin",
+        "source_url",
+        "identity_status",
+        "identity_evidence"
+      ],
+      "properties": {
+        "retailer_key": { "$ref": "#/$defs/retailerKey" },
+        "external_product_id": {
+          "type": ["string", "integer", "null"]
+        },
+        "id_value_type": {
+          "type": ["string", "null"],
+          "enum": ["string", "integer", null]
+        },
+        "additional_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/additionalIdentifier" },
+          "maxItems": 100
+        },
+        "gtin": {
+          "anyOf": [{ "$ref": "#/$defs/gtin" }, { "type": "null" }]
+        },
+        "source_url": { "$ref": "#/$defs/url" },
+        "identity_status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "declared",
+            "recovered_from_url",
+            "unresolved",
+            "conflicted"
+          ]
+        },
+        "identity_evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/identityEvidence" },
+          "maxItems": 100
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "external_product_id": { "type": "string" } },
+            "required": ["external_product_id"]
+          },
+          "then": { "properties": { "id_value_type": { "const": "string" } } }
+        },
+        {
+          "if": {
+            "properties": { "external_product_id": { "type": "integer" } },
+            "required": ["external_product_id"]
+          },
+          "then": { "properties": { "id_value_type": { "const": "integer" } } }
+        },
+        {
+          "if": {
+            "properties": { "external_product_id": { "type": "null" } },
+            "required": ["external_product_id"]
+          },
+          "then": { "properties": { "id_value_type": { "const": null } } }
+        },
+        {
+          "if": {
+            "properties": {
+              "identity_status": { "enum": ["verified", "declared", "recovered_from_url"] }
+            },
+            "required": ["identity_status"]
+          },
+          "then": {
+            "properties": { "external_product_id": { "type": ["string", "integer"] } },
+            "required": ["external_product_id"]
+          }
+        }
+      ]
+    },
+    "catalogReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "catalog_id": { "type": ["string", "null"], "maxLength": 200 },
+        "catalog_url": {
+          "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }]
+        },
+        "category_path": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1, "maxLength": 500 },
+              "maxItems": 40
+            },
+            { "type": "null" }
+          ]
+        },
+        "record_hash": {
+          "anyOf": [{ "$ref": "#/$defs/sha256Hash" }, { "type": "null" }]
+        },
+        "record_locator": {
+          "anyOf": [{ "$ref": "#/$defs/sourceLocator" }, { "type": "null" }]
+        }
+      }
+    },
+    "sourceInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_url",
+        "fetched_at",
+        "retailer_key",
+        "record_locator",
+        "collector_version",
+        "access_mode"
+      ],
+      "properties": {
+        "source_url": { "$ref": "#/$defs/url" },
+        "fetched_at": { "$ref": "#/$defs/timestamp" },
+        "retailer_key": { "$ref": "#/$defs/retailerKey" },
+        "catalog_reference": {
+          "anyOf": [{ "$ref": "#/$defs/catalogReference" }, { "type": "null" }]
+        },
+        "record_locator": { "$ref": "#/$defs/sourceLocator" },
+        "collector_version": { "$ref": "#/$defs/semver" },
+        "access_mode": {
+          "type": "string",
+          "enum": ["http_api", "browser_dom", "json_ld", "catalog_record", "manual_fixture", "other"]
+        },
+        "raw_evidence_refs": { "$ref": "#/$defs/rawEvidenceRefs" }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "severity", "message"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "warning", "error"]
+        },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "field": { "type": ["string", "null"], "maxLength": 500 },
+        "source_locator": {
+          "anyOf": [{ "$ref": "#/$defs/sourceLocator" }, { "type": "null" }]
+        },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "evidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "kind",
+        "locator",
+        "source_url",
+        "fetched_at"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^ev_[A-Za-z0-9_.:-]{1,80}$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "api_field",
+            "json_ld",
+            "dom_selector",
+            "meta_tag",
+            "page_text",
+            "url_path",
+            "catalog_record",
+            "computed",
+            "manual_fixture",
+            "other"
+          ]
+        },
+        "locator": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "source_url": { "$ref": "#/$defs/url" },
+        "fetched_at": { "$ref": "#/$defs/timestamp" },
+        "raw_value": { "type": ["string", "null"], "maxLength": 50000 },
+        "extracted_value": {
+          "type": ["string", "number", "boolean", "null"]
+        },
+        "content_hash": {
+          "anyOf": [{ "$ref": "#/$defs/sha256Hash" }, { "type": "null" }]
+        },
+        "note": { "type": ["string", "null"], "maxLength": 2000 }
+      }
+    },
+    "rawEvidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "content_type",
+        "content",
+        "sha256",
+        "byte_length",
+        "truncated",
+        "source_locator"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^raw_[A-Za-z0-9_.:-]{1,80}$"
+        },
+        "content_type": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 500000 },
+        "sha256": { "$ref": "#/$defs/sha256Hash" },
+        "byte_length": { "type": "integer", "minimum": 0 },
+        "truncated": { "type": "boolean" },
+        "source_locator": { "$ref": "#/$defs/sourceLocator" },
+        "note": { "type": ["string", "null"], "maxLength": 2000 }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hash_algorithm",
+        "canonicalization",
+        "excluded_paths",
+        "snapshot_hash"
+      ],
+      "properties": {
+        "hash_algorithm": { "type": "string", "const": "sha256" },
+        "canonicalization": {
+          "type": "string",
+          "const": "grocery-json-c14n-v1"
+        },
+        "excluded_paths": {
+          "type": "array",
+          "const": ["$.integrity.snapshot_hash"]
+        },
+        "snapshot_hash": { "$ref": "#/$defs/sha256Hash" }
+      }
+    },
+    "sourcePriceMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_currency",
+        "source_amount_scale",
+        "regular_field",
+        "current_field",
+        "promo_field",
+        "old_field",
+        "loyalty_field",
+        "unit_price_field",
+        "range_fields",
+        "reconciliation"
+      ],
+      "properties": {
+        "source_currency": { "$ref": "#/$defs/currency" },
+        "source_amount_scale": {
+          "type": "string",
+          "enum": ["rubles", "kopecks", "mixed", "unknown"]
+        },
+        "regular_field": { "type": ["string", "null"], "maxLength": 200 },
+        "current_field": { "type": ["string", "null"], "maxLength": 200 },
+        "promo_field": { "type": ["string", "null"], "maxLength": 200 },
+        "old_field": { "type": ["string", "null"], "maxLength": 200 },
+        "loyalty_field": { "type": ["string", "null"], "maxLength": 200 },
+        "unit_price_field": { "type": ["string", "null"], "maxLength": 200 },
+        "range_fields": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "maxItems": 20
+        },
+        "reconciliation": {
+          "type": "string",
+          "enum": ["none", "documented", "unreconciled"]
+        }
+      }
+    },
+    "rawRecord": {
+      "type": "object",
+      "maxProperties": 300
+    },
+    "retailerPayloadBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["retailer_key", "source_price_mapping", "source_record"],
+      "properties": {
+        "retailer_key": { "$ref": "#/$defs/retailerKey" },
+        "source_price_mapping": { "$ref": "#/$defs/sourcePriceMapping" },
+        "source_record": { "$ref": "#/$defs/rawRecord" }
+      }
+    }
+  }
+}

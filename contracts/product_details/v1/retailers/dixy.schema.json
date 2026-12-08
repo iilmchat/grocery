@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grocery.local/contracts/product-details/v1/retailers/dixy.schema.json",
+  "title": "Dixy retailer payload v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["retailer_key", "source_price_mapping", "source_record", "product_key"],
+  "properties": {
+    "retailer_key": { "const": "dixy" },
+    "source_price_mapping": { "$ref": "../common.schema.json#/$defs/sourcePriceMapping" },
+    "source_record": { "$ref": "../common.schema.json#/$defs/rawRecord" },
+    "product_key": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "category_name": { "type": ["string", "null"], "maxLength": 500 },
+    "breadcrumbs_raw": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 500 },
+      "maxItems": 40
+    },
+    "stores_count": { "type": ["integer", "null"], "minimum": 0 },
+    "sku": { "type": ["string", "null"], "maxLength": 200 },
+    "price_currency": {
+      "type": ["string", "null"],
+      "enum": ["RUB", null]
+    },
+    "price_range_as_collected": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max", "role"],
+          "properties": {
+            "min": {
+              "anyOf": [
+                { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+                { "type": "null" }
+              ]
+            },
+            "max": {
+              "anyOf": [
+                { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+                { "type": "null" }
+              ]
+            },
+            "role": { "const": "unreconciled" }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "price_old": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+        { "type": "null" }
+      ]
+    },
+    "rating_raw": { "type": ["string", "null"], "maxLength": 32 },
+    "badge": { "type": ["string", "null"], "maxLength": 300 },
+    "detail_source": {
+      "type": ["string", "null"],
+      "enum": ["json_ld", "dom", "api", "unknown", null]
+    }
+  }
+}

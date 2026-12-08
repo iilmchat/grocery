@@ -1,0 +1,161 @@
+{
+  "contract": "grocery.product-details",
+  "schema_version": "1.0.0",
+  "collector_version": "0.1.0",
+  "retailer_key": "globus",
+  "snapshot_id": "e7f02108-3f99-405d-9ecd-b5d0610c4edc",
+  "collected_at": "2026-12-08T10:00:00+00:00",
+  "identity": {
+    "retailer_key": "globus",
+    "external_product_id": null,
+    "id_value_type": null,
+    "additional_ids": [],
+    "gtin": null,
+    "source_url": "https://online.globus.ru/products/kasha-rzhanaya-yelli-yabloko-koricza-60g-746791_ST/",
+    "identity_status": "unresolved",
+    "identity_evidence": []
+  },
+  "store_context": {
+    "channel": "online",
+    "store_id": null,
+    "store_key_type": null,
+    "store_name": "Синтетический магазин",
+    "region": {
+      "code": "RU-KDA",
+      "name": "Краснодарский край",
+      "city": "Краснодар"
+    },
+    "price_zone": "synthetic",
+    "currency_context": "RUB",
+    "source_locator": {
+      "kind": "api_field",
+      "locator": "store context"
+    }
+  },
+  "source": {
+    "source_url": "https://online.globus.ru/products/kasha-rzhanaya-yelli-yabloko-koricza-60g-746791_ST/",
+    "fetched_at": "2026-12-08T09:59:58+00:00",
+    "retailer_key": "globus",
+    "catalog_reference": null,
+    "record_locator": {
+      "kind": "api_field",
+      "locator": "source record",
+      "raw_value": "000000000000746791_ST"
+    },
+    "collector_version": "0.1.0",
+    "access_mode": "http_api",
+    "raw_evidence_refs": [
+      "raw_1"
+    ]
+  },
+  "product": null,
+  "price_observations": [],
+  "condition_evidence": [],
+  "availability": {
+    "status": "not_extracted",
+    "source_status_text": null,
+    "orderable": null,
+    "quantity": null,
+    "quantity_unit": null,
+    "store_scope": "unknown",
+    "source_locator": {
+      "kind": "page_text",
+      "locator": "challenge page"
+    }
+  },
+  "assets": {
+    "state": "missing_in_source",
+    "images": [],
+    "documents": [],
+    "source_locator": {
+      "kind": "page_text",
+      "locator": "challenge page"
+    }
+  },
+  "retailer_payload": {
+    "retailer_key": "globus",
+    "source_price_mapping": {
+      "source_currency": "RUB",
+      "source_amount_scale": "kopecks",
+      "regular_field": "cost",
+      "current_field": "price",
+      "promo_field": "price when price_representation.style starts with special",
+      "old_field": "cost",
+      "loyalty_field": null,
+      "unit_price_field": "unit_price_text",
+      "range_fields": [],
+      "reconciliation": "none"
+    },
+    "source_record": {
+      "id": "000000000000746791_ST",
+      "name_optional": "Каша ржаная Yelli",
+      "name_required": "яблоко-корица 60г",
+      "price": 7399,
+      "cost": 9999,
+      "price_representation": {
+        "style": "special"
+      }
+    },
+    "category_id": 20,
+    "unit_price_text": "1 шт",
+    "package_type": "piece",
+    "weight_text": "60 г",
+    "basket_step": "1",
+    "quantity_max": 10,
+    "price_style": "special",
+    "order_price": "73.99",
+    "badges": [
+      "special"
+    ]
+  },
+  "collection_status": "blocked",
+  "diagnostics": [
+    {
+      "code": "ACCESS_BLOCKED",
+      "severity": "error",
+      "message": "The source returned an anti-bot challenge; no product card was extracted.",
+      "field": "$.collection_status",
+      "source_locator": {
+        "kind": "page_text",
+        "locator": "challenge page"
+      },
+      "evidence_refs": [
+        "ev_access_blocked"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev_access_blocked",
+      "kind": "page_text",
+      "locator": "challenge page",
+      "source_url": "https://online.globus.ru/products/kasha-rzhanaya-yelli-yabloko-koricza-60g-746791_ST/",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Access blocked by anti-bot protection.",
+      "content_hash": "sha256:4e98f04282856348104abb20f1430484b32cbf75e14947f282290095c0a3a653"
+    }
+  ],
+  "raw_evidence": [
+    {
+      "evidence_id": "raw_1",
+      "content_type": "application/json",
+      "content": "{\"retailer\": \"globus\", \"status\": \"blocked\", \"synthetic\": true}",
+      "sha256": "sha256:2ba2ced4b0de238e628be8029a6fdc95dccb450e10363fbb8d912b8068068ca2",
+      "byte_length": 62,
+      "truncated": false,
+      "source_locator": {
+        "kind": "page_text",
+        "locator": "blocked response excerpt"
+      },
+      "note": "Synthetic blocked-attempt evidence; no product card, cookies or headers."
+    }
+  ],
+  "integrity": {
+    "hash_algorithm": "sha256",
+    "canonicalization": "grocery-json-c14n-v1",
+    "excluded_paths": [
+      "$.integrity.snapshot_hash"
+    ],
+    "snapshot_hash": "sha256:ce748e0143c610e4c223138cd67f6cf77294bdca0cb605312e1b0fe1f3976dc3"
+  }
+}

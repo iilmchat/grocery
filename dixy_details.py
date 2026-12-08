@@ -1,4 +1,5 @@
 import asyncio
+import html
 import json
 import os
 import re
@@ -14,6 +15,8 @@ PAUSE_SEC = 1.5          # пауза между товарами
 CHECKPOINT_EVERY = 25    # раз в N товаров пишем чекпоинт
 ERR_STREAK_STOP = 8      # подряд ошибок — остановка (сайт не в духе)
 
+def url_key(url):
+    return (url or "").rstrip("/").split("/")[-1]
 
 def parse_ld_product(entry):
     """Вытаскивает поля Product из одного ld+json блока."""
@@ -67,6 +70,7 @@ async def main():
 
     done = set(json.load(open(DONE_FILE, encoding="utf-8"))
                if os.path.exists(DONE_FILE) else [])
+    recovered = {}   # url -> настоящий ID со страницы (живёт вне сессии)
 
     try:
         async with AsyncCamoufox(headless=True, i_know_what_im_doing=True) as browser:
@@ -76,13 +80,21 @@ async def main():
             for i, prod in enumerate(products, 1):
                 pid = str(prod.get("product_id") or "")
                 url = prod.get("url") or ""
-                if not pid or not url or pid in done:
+                done_key = pid or url_key(url)   # без ID ключом становится слаг из URL
+                if not url or done_key in done:
                     continue
 
                 try:
                     await page.goto(url, wait_until="domcontentloaded", timeout=60000)
-                    await page.wait_for_timeout(3000)
+                    try:
+                        await page.wait_for_selector(
+                            'script[type="application/ld+json"]', timeout=15000)
+                    except Exception:
+                        pass
+                    await page.wait_for_timeout(1500)
                     raw = await extract(page)
+                    if not raw["ld"]:
+                        raise RuntimeError("страница открылась, но ld+json пуст")
                     err_streak = 0
                 except Exception as e:
                     print(f"[!] {pid}: {type(e).__name__}: {str(e)[:80]} — пауза 30 сек")
@@ -105,8 +117,9 @@ async def main():
                     prod_ld = parse_ld_product(entry)
                     if not prod_ld:
                         continue
-                    item["name"] = prod_ld.get("name")
-                    item["description"] = (prod_ld.get("description") or "").strip() or None
+                    item["name"] = html.unescape(prod_ld.get("name") or "")
+                    item["description"] = html.unescape(
+                        (prod_ld.get("description") or "").strip()) or None
                     brand = prod_ld.get("brand")
                     if isinstance(brand, dict):
                         brand = brand.get("name")
@@ -116,6 +129,17 @@ async def main():
                     item["price"] = parse_price_val(offers.get("price"))
                     item["price_currency"] = offers.get("priceCurrency")
                     break
+
+                # план Б: у строки не было product_id — берём настоящий из sku
+                if not pid and item.get("sku"):
+                    pid = str(item["sku"])
+                    item["product_id"] = pid
+                    recovered[url] = pid
+
+                if not pid:
+                    print(f"[~] {url}: нет ни product_id, ни sku — не помечаю done")
+                    await asyncio.sleep(PAUSE_SEC)
+                    continue
 
                 # крошки: "Каталог < Категория > Подкатегория"
                 if raw["crumbs"]:
@@ -131,7 +155,13 @@ async def main():
                 if raw["reviews"]:
                     item["reviews_count"] = int(raw["reviews"])
 
+                if not item.get("name"):
+                    print(f"[~] {pid}: ld есть, имени нет — не помечаю done")
+                    await asyncio.sleep(PAUSE_SEC)
+                    continue
+
                 details[pid] = item
+                done.add(done_key)   # ключ резюма до merge (слаг URL для строк без ID)
                 done.add(pid)
 
                 if i % CHECKPOINT_EVERY == 0:
@@ -149,6 +179,19 @@ async def main():
         json.dump(list(details.values()), open(DETAILS, "w", encoding="utf-8"),
                   ensure_ascii=False, indent=2)
         json.dump(sorted(done), open(DONE_FILE, "w", encoding="utf-8"))
+
+        if recovered:
+            src_rows = json.load(open(SOURCE, encoding="utf-8"))
+            by_url = {r.get("url"): r for r in src_rows}
+            merged = 0
+            for url_r, sku_v in recovered.items():
+                row = by_url.get(url_r)
+                if row and not row.get("product_id"):
+                    row["product_id"] = sku_v
+                    merged += 1
+            json.dump(src_rows, open(SOURCE, "w", encoding="utf-8"), ensure_ascii=False)
+            print(f"[recovered] ID со страниц: {len(recovered)}, влито в базу: {merged}")
+
         print(f"\nИТОГ: {len(details)} деталей -> {DETAILS}")
         if details:
             sample = list(details.values())[0]
@@ -156,4 +199,8 @@ async def main():
 
 # === КОНЕЦ ФАЙЛА: если видишь эту строку, хвост скопировался целиком ===
 
-asyncio.run(main())
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("\n[stop] остановлено вручную — состояние сохранено")

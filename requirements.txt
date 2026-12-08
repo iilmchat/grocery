@@ -4,3 +4,6 @@ camoufox>=0.5.9
 
 # Только для экспериментального Scrapy-проекта в grocery/
 scrapy>=2.18.0
+
+# JSON Schema 2020-12 для контрактов подробных карточек (validators/)
+jsonschema>=4.20

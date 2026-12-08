@@ -63,3 +63,12 @@ dixy_probe*.json
 *_cache.jsonl
 
 dixy_details*.json
+
+# локальные логи, бэкапы и черновики (не коммитим)
+*.log
+*.bak
+*.bak2
+dixy_missing.json
+dixy_stubs.json
+1.py
+grocery_summary.md

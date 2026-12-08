@@ -1,0 +1,577 @@
+{
+  "contract": "grocery.product-details",
+  "schema_version": "1.0.0",
+  "collector_version": "0.1.0",
+  "retailer_key": "verny",
+  "snapshot_id": "7feab6ba-3aad-4f63-a967-addabb81626b",
+  "collected_at": "2026-12-08T10:00:00+00:00",
+  "identity": {
+    "retailer_key": "verny",
+    "external_product_id": "8d805839-9cba-452e-8712-e5379c2b7e75",
+    "id_value_type": "string",
+    "additional_ids": [
+      {
+        "kind": "manufacturer_code",
+        "value": "131207",
+        "value_type": "string",
+        "source_locator": {
+          "kind": "api_field",
+          "locator": "manufacturer_code",
+          "raw_value": "131207"
+        }
+      }
+    ],
+    "gtin": null,
+    "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+    "identity_status": "verified",
+    "identity_evidence": [
+      {
+        "evidence_type": "api_field",
+        "locator": {
+          "kind": "api_field",
+          "locator": "identity.external_product_id",
+          "raw_value": "8d805839-9cba-452e-8712-e5379c2b7e75"
+        },
+        "observed_value": "8d805839-9cba-452e-8712-e5379c2b7e75",
+        "note": "ID taken directly from the source field"
+      }
+    ]
+  },
+  "store_context": {
+    "channel": "delivery",
+    "store_id": "3fae6d6e-0b8a-4b9e-9f18-7d9f2b8e1a10",
+    "store_key_type": "uuid",
+    "store_name": "Синтетический магазин",
+    "region": {
+      "code": "RU-KDA",
+      "name": "Краснодарский край",
+      "city": "Краснодар"
+    },
+    "price_zone": "synthetic",
+    "currency_context": "RUB",
+    "source_locator": {
+      "kind": "api_field",
+      "locator": "store context"
+    },
+    "evidence_refs": [
+      "ev_availability"
+    ]
+  },
+  "source": {
+    "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+    "fetched_at": "2026-12-08T09:59:58+00:00",
+    "retailer_key": "verny",
+    "catalog_reference": {
+      "catalog_id": "f298fbb5-552a-11e9-90e8-0050569e6dcc",
+      "catalog_url": "https://verno-dostavka.ru/",
+      "category_path": [
+        "Колбасные изделия",
+        "Сосиски"
+      ],
+      "record_hash": "sha256:a74e52c003f8de0d8528371a615f788a4e657391f26f6dc0702e7a6c59bd41ba",
+      "record_locator": {
+        "kind": "catalog_record",
+        "locator": "source row",
+        "raw_value": "{\"id\": \"8d805839-9cba-452e-8712-e5379c2b7e75\", \"item_code\": \"131207\", \"display_name\": \"Сосиски молочные Верный 360 г\", \"unit\": \"г\"}"
+      }
+    },
+    "record_locator": {
+      "kind": "api_field",
+      "locator": "source record",
+      "raw_value": "8d805839-9cba-452e-8712-e5379c2b7e75"
+    },
+    "collector_version": "0.1.0",
+    "access_mode": "http_api",
+    "raw_evidence_refs": [
+      "raw_1"
+    ]
+  },
+  "product": {
+    "name": "Сосиски молочные Верный 360 г",
+    "name_source_locator": {
+      "kind": "api_field",
+      "locator": "product.name",
+      "raw_value": "Сосиски молочные Верный 360 г"
+    },
+    "name_evidence_refs": [
+      "ev_name"
+    ],
+    "brand": {
+      "state": "present",
+      "value": "Верный",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "product",
+        "raw_value": "Верный"
+      },
+      "evidence_refs": [
+        "ev_brand"
+      ]
+    },
+    "description": {
+      "state": "present",
+      "value": "Сосиски молочные Верный 360 г — подробная карточка товара.",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "product",
+        "raw_value": "Сосиски молочные Верный 360 г — подробная карточка товара."
+      },
+      "evidence_refs": [
+        "ev_name"
+      ]
+    },
+    "category": {
+      "state": "present",
+      "path": [
+        "Колбасные изделия",
+        "Сосиски"
+      ],
+      "leaf": "Сосиски",
+      "retailer_category_ids": [
+        "f298fbb5-552a-11e9-90e8-0050569e6dcc"
+      ],
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "category",
+        "raw_value": "Колбасные изделия > Сосиски"
+      },
+      "evidence_refs": [
+        "ev_category"
+      ]
+    },
+    "composition": {
+      "state": "present",
+      "value": "Мясо птицы, соль, специи.",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "product",
+        "raw_value": "Мясо птицы, соль, специи."
+      },
+      "evidence_refs": [
+        "ev_composition"
+      ]
+    },
+    "nutrition": {
+      "state": "present",
+      "basis": "per_100g",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "nutrition"
+      },
+      "items": [
+        {
+          "name": "Белки",
+          "amount": "12.0",
+          "unit": "г"
+        },
+        {
+          "name": "Жиры",
+          "amount": "22.0",
+          "unit": "г"
+        },
+        {
+          "name": "Углеводы",
+          "amount": "3.0",
+          "unit": "г"
+        }
+      ],
+      "energy": {
+        "kcal": "260",
+        "kj": "1088"
+      },
+      "evidence_refs": [
+        "ev_nutrition"
+      ]
+    },
+    "allergens": {
+      "state": "not_applicable",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "allergens"
+      }
+    },
+    "attributes": {
+      "state": "present",
+      "items": [
+        {
+          "name": "Вес",
+          "value": "360",
+          "unit": "г"
+        }
+      ],
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "attributes"
+      },
+      "evidence_refs": [
+        "ev_attributes"
+      ]
+    },
+    "packaging": {
+      "state": "present",
+      "net_content": {
+        "value": "360",
+        "unit": "g"
+      },
+      "units_per_pack": 1,
+      "package_type": "piece",
+      "weight_text": "360 г",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "packaging"
+      },
+      "evidence_refs": [
+        "ev_packaging"
+      ]
+    },
+    "reviews": {
+      "state": "present",
+      "rating_scale": 5,
+      "aspects": [],
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "reviews"
+      },
+      "evidence_refs": [
+        "ev_reviews"
+      ],
+      "rating": "4.2",
+      "count": 9
+    }
+  },
+  "price_observations": [
+    {
+      "observation_id": "po_regular",
+      "price_role": "regular",
+      "value": "189.99",
+      "currency": "RUB",
+      "source_label": "Обычная цена",
+      "source_context": {
+        "page": "product_detail",
+        "component": "main_price",
+        "source_field": "regular",
+        "raw_text": "189.99 ₽"
+      },
+      "evidence_type": "api_field",
+      "collected_at": "2026-12-08T10:00:00+00:00",
+      "association_status": "not_applicable",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "price.regular",
+        "raw_value": "189.99"
+      },
+      "evidence_refs": [
+        "ev_price_regular"
+      ]
+    },
+    {
+      "observation_id": "po_current",
+      "price_role": "current",
+      "value": "189.99",
+      "currency": "RUB",
+      "source_label": "Текущая цена",
+      "source_context": {
+        "page": "product_detail",
+        "component": "main_price",
+        "source_field": "current",
+        "raw_text": "189.99 ₽"
+      },
+      "evidence_type": "api_field",
+      "collected_at": "2026-12-08T10:00:00+00:00",
+      "association_status": "not_applicable",
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "price.current",
+        "raw_value": "189.99"
+      },
+      "evidence_refs": [
+        "ev_price_current"
+      ]
+    }
+  ],
+  "condition_evidence": [],
+  "availability": {
+    "status": "available",
+    "source_status_text": "В наличии",
+    "orderable": true,
+    "quantity": "5",
+    "quantity_unit": "pcs",
+    "store_scope": "store",
+    "source_locator": {
+      "kind": "api_field",
+      "locator": "availability",
+      "raw_value": "available"
+    },
+    "evidence_refs": [
+      "ev_availability"
+    ]
+  },
+  "assets": {
+    "state": "present",
+    "primary_asset_id": "img_1",
+    "images": [
+      {
+        "asset_id": "img_1",
+        "url": "https://app.verno-dostavka.ru/imagedb/prods/131207_0_1.jpg",
+        "role": "primary",
+        "position": 1,
+        "caption": "Сосиски молочные Верный 360 г",
+        "alt": "Сосиски молочные Верный 360 г",
+        "source_locator": {
+          "kind": "api_field",
+          "locator": "img[1]",
+          "raw_value": "https://app.verno-dostavka.ru/imagedb/prods/131207_0_1.jpg"
+        },
+        "evidence_refs": [
+          "ev_image_primary"
+        ]
+      },
+      {
+        "asset_id": "img_2",
+        "url": "https://app.verno-dostavka.ru/imagedb/prods/131207_0_2.jpg",
+        "role": "gallery",
+        "position": 2,
+        "caption": "Сосиски молочные Верный 360 г — вид 2",
+        "alt": "Сосиски молочные Верный 360 г",
+        "source_locator": {
+          "kind": "api_field",
+          "locator": "img[2]",
+          "raw_value": "https://app.verno-dostavka.ru/imagedb/prods/131207_0_2.jpg"
+        },
+        "evidence_refs": [
+          "ev_image_gallery_2"
+        ]
+      },
+      {
+        "asset_id": "img_3",
+        "url": "https://app.verno-dostavka.ru/imagedb/prods/131207_0_3.jpg",
+        "role": "gallery",
+        "position": 3,
+        "caption": "Сосиски молочные Верный 360 г — вид 3",
+        "alt": "Сосиски молочные Верный 360 г",
+        "source_locator": {
+          "kind": "api_field",
+          "locator": "img[3]",
+          "raw_value": "https://app.verno-dostavka.ru/imagedb/prods/131207_0_3.jpg"
+        },
+        "evidence_refs": [
+          "ev_image_gallery_3"
+        ]
+      }
+    ],
+    "documents": [],
+    "source_locator": {
+      "kind": "dom_selector",
+      "locator": "gallery",
+      "raw_value": "images"
+    },
+    "evidence_refs": [
+      "ev_image_primary"
+    ]
+  },
+  "retailer_payload": {
+    "retailer_key": "verny",
+    "source_price_mapping": {
+      "source_currency": "RUB",
+      "source_amount_scale": "rubles",
+      "regular_field": "price_for_unit",
+      "current_field": "with_sale",
+      "promo_field": "with_sale when < price_for_unit",
+      "old_field": "price_for_unit",
+      "loyalty_field": null,
+      "unit_price_field": "unit",
+      "range_fields": [],
+      "reconciliation": "documented"
+    },
+    "source_record": {
+      "id": "8d805839-9cba-452e-8712-e5379c2b7e75",
+      "item_code": "131207",
+      "display_name": "Сосиски молочные Верный 360 г",
+      "unit": "г"
+    },
+    "item_code": "131207",
+    "category_uuid": "f298fbb5-552a-11e9-90e8-0050569e6dcc",
+    "unit": "кг",
+    "source_unit": "г",
+    "price_for_unit": "0.19",
+    "store_id": "3fae6d6e-0b8a-4b9e-9f18-7d9f2b8e1a10",
+    "weight_price_normalized": true,
+    "normalization": {
+      "from_unit": "г",
+      "to_unit": "кг",
+      "factor": "1000",
+      "basis": "API price is RUB per gram; snapshot converts to RUB per kg"
+    }
+  },
+  "collection_status": "success",
+  "diagnostics": [],
+  "evidence": [
+    {
+      "evidence_id": "ev_identity",
+      "kind": "api_field",
+      "locator": "identity.external_product_id",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "8d805839-9cba-452e-8712-e5379c2b7e75",
+      "content_hash": "sha256:be9056742c5a32d52b0d267de43203544ea8e3bc0caaefec9a8398510e6d2f01"
+    },
+    {
+      "evidence_id": "ev_name",
+      "kind": "api_field",
+      "locator": "product.name",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Сосиски молочные Верный 360 г",
+      "content_hash": "sha256:c8b04b5212fb1647d89844b50b6625a0788c99a48fbb2cc01e9364c2fd04c661"
+    },
+    {
+      "evidence_id": "ev_category",
+      "kind": "api_field",
+      "locator": "category",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Колбасные изделия > Сосиски",
+      "content_hash": "sha256:51f906b661edcf48c1f6658585e468af9d08b21ffe8db74fec227115e8973bea"
+    },
+    {
+      "evidence_id": "ev_price_regular",
+      "kind": "api_field",
+      "locator": "price.regular",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "189.99",
+      "content_hash": "sha256:5bcec53ef8693a39549fd7126ff5b1a6eca9ff5532e7f1ae41323dcf0d113efe"
+    },
+    {
+      "evidence_id": "ev_availability",
+      "kind": "api_field",
+      "locator": "availability",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "available",
+      "content_hash": "sha256:ddd9818abacfde7afed60c93129175401439367a77e69ea93e0ddb3bb38e0bd9"
+    },
+    {
+      "evidence_id": "ev_image_primary",
+      "kind": "dom_selector",
+      "locator": "img.primary",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "https://app.verno-dostavka.ru/imagedb/prods/131207_0_1.jpg",
+      "content_hash": "sha256:6fa2b7bd1f7a12976ac022714859aff38d02aa81af796b0c794a44c7ab485d55"
+    },
+    {
+      "evidence_id": "ev_image_gallery_2",
+      "kind": "dom_selector",
+      "locator": "img.gallery[1]",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "https://app.verno-dostavka.ru/imagedb/prods/131207_0_2.jpg",
+      "content_hash": "sha256:bfdddf92160d2a944d7d4c2520c127f4c2b018c6cf4eea99c27dedeeb05abc65"
+    },
+    {
+      "evidence_id": "ev_image_gallery_3",
+      "kind": "dom_selector",
+      "locator": "img.gallery[2]",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "https://app.verno-dostavka.ru/imagedb/prods/131207_0_3.jpg",
+      "content_hash": "sha256:025d3dadf4fa295ce21773a5fdf79687233949c0616be45fe6ff4eb254389862"
+    },
+    {
+      "evidence_id": "ev_brand",
+      "kind": "api_field",
+      "locator": "product.brand",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Верный",
+      "content_hash": "sha256:9fd21af7f46d112edc3c6b6f6a2b221287e96836a5e31cf65be9f27930dc71f0"
+    },
+    {
+      "evidence_id": "ev_composition",
+      "kind": "api_field",
+      "locator": "product.composition",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Мясо птицы, соль, специи.",
+      "content_hash": "sha256:0c6a53212b6b4a5b489106885da9b62898c2c14dd426c9279101d7affa42c523"
+    },
+    {
+      "evidence_id": "ev_nutrition",
+      "kind": "api_field",
+      "locator": "product.nutrition",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "nutrition table",
+      "content_hash": "sha256:d04f3f0603ee49bcab9b369d4fd31c31fea846bd0a8c6ce022e13842c9142e6e"
+    },
+    {
+      "evidence_id": "ev_attributes",
+      "kind": "api_field",
+      "locator": "product.attributes",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "attributes table",
+      "content_hash": "sha256:dbada5e0d9763b891f2db2431d7a3295636ddbdda2d52e564af573ad093da123"
+    },
+    {
+      "evidence_id": "ev_price_current",
+      "kind": "api_field",
+      "locator": "price.current",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "189.99",
+      "content_hash": "sha256:5bcec53ef8693a39549fd7126ff5b1a6eca9ff5532e7f1ae41323dcf0d113efe"
+    },
+    {
+      "evidence_id": "ev_condition",
+      "kind": "page_text",
+      "locator": "promo.condition",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "Цена по карте лояльности",
+      "content_hash": "sha256:01adc00dd0fac050e1bc385e82c81f55f525cdf98769bd31baa06ccef6698443"
+    },
+    {
+      "evidence_id": "ev_reviews",
+      "kind": "api_field",
+      "locator": "reviews",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "rating block",
+      "content_hash": "sha256:285447ffbae3f4d3003256f3cccdc646cf0e1734acfc92939b5ec021a022fed9"
+    },
+    {
+      "evidence_id": "ev_packaging",
+      "kind": "api_field",
+      "locator": "packaging",
+      "source_url": "https://verno-dostavka.ru/product/8d805839-9cba-452e-8712-e5379c2b7e75",
+      "fetched_at": "2026-12-08T09:59:58+00:00",
+      "raw_value": "360 г",
+      "content_hash": "sha256:30b20ddf6762f214be9818abfab90308a457c726853d840fc7b2ebabd0881927"
+    }
+  ],
+  "raw_evidence": [
+    {
+      "evidence_id": "raw_1",
+      "content_type": "application/json",
+      "content": "{\"id\": \"8d805839-9cba-452e-8712-e5379c2b7e75\", \"retailer\": \"verny\", \"synthetic\": true}",
+      "sha256": "sha256:95138c66b8d24caa7639d869d1403029b767d96b162dd78a15990aec7076260b",
+      "byte_length": 86,
+      "truncated": false,
+      "source_locator": {
+        "kind": "api_field",
+        "locator": "raw response excerpt"
+      },
+      "note": "Synthetic raw evidence excerpt; no cookies or headers."
+    }
+  ],
+  "integrity": {
+    "hash_algorithm": "sha256",
+    "canonicalization": "grocery-json-c14n-v1",
+    "excluded_paths": [
+      "$.integrity.snapshot_hash"
+    ],
+    "snapshot_hash": "sha256:787e00f187fd60805e7e42069acc425a2f7651547a9128b292680c902585b485"
+  }
+}

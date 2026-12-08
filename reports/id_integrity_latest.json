@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Перекрёсток",
+    "rows": 41886,
+    "empty": 0,
+    "unique": 41886,
+    "duplicates": 0,
+    "duplicate_extra": 0,
+    "literal": 41886,
+    "normalized": 41886,
+    "mismatch": 0,
+    "no_url_code": 0,
+    "repairable": [],
+    "unfixable": []
+  },
+  {
+    "name": "Пятёрочка",
+    "rows": 10380,
+    "empty": 0,
+    "unique": 10380,
+    "duplicates": 0,
+    "duplicate_extra": 0,
+    "literal": 10380,
+    "normalized": 10380,
+    "mismatch": 0,
+    "no_url_code": 0,
+    "repairable": [],
+    "unfixable": []
+  },
+  {
+    "name": "Дикси — товары",
+    "rows": 15311,
+    "empty": 0,
+    "unique": 15311,
+    "duplicates": 0,
+    "duplicate_extra": 0,
+    "literal": 14986,
+    "normalized": 15311,
+    "mismatch": 0,
+    "no_url_code": 0,
+    "repairable": [],
+    "unfixable": []
+  },
+  {
+    "name": "Дикси — детали",
+    "rows": 3283,
+    "empty": 0,
+    "unique": 3283,
+    "duplicates": 0,
+    "duplicate_extra": 0,
+    "literal": 3220,
+    "normalized": 3283,
+    "mismatch": 0,
+    "no_url_code": 0,
+    "repairable": [],
+    "unfixable": []
+  }
+]
