@@ -407,6 +407,11 @@ async def run(tasks, details, done, workers, dry_run=False):
                 print(f"[mismatch] {candidate!r} vs {code!r} — {url}")
                 continue
 
+            # в файл пишем только поля документированной схемы;
+            # internal_id/data_xml/url_code/id_mismatch — диагностика прогона
+            for extra in ("internal_id", "data_xml", "url_code", "id_mismatch"):
+                item.pop(extra, None)
+
             async with lock:
                 details[candidate] = item
                 done.add(candidate)

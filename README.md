@@ -31,7 +31,7 @@
 | :--- | :--- | :--- | ---: | :---: |
 | **Ашан** | [`auchan_collect.py`](auchan_collect.py) | API `/v3/catalog/products/` через Camoufox (Qrator) | **81 413** | ✅ |
 | **Глобус** | [`globus_collect.py`](globus_collect.py) | BFF API `catalog:product-list`, без браузера | **48 158** | ✅ |
-| **Дикси** | [`dixy_collect.py`](dixy_collect.py) | DOM + Camoufox, кнопка «Показать ещё» | **15 311** | 🟡 детали 3 302 / 15 311 |
+| **Дикси** | [`dixy_collect.py`](dixy_collect.py) | DOM + Camoufox, кнопка «Показать ещё» | **15 311** | 🟡 детали 3 326 / 15 311 |
 | **Чижик** | [`chizhik_collect.py`](chizhik_collect.py) | API `/delivery/api`, store `HBBN` | 3 231 | ✅ |
 | **Перекрёсток** | [`perekrestok_collect_v3.py`](perekrestok_collect_v3.py) | DOM + Camoufox, persistent-профиль, холодная шкала | **68 958** (68 927 с ценой) | ✅ 155 / 156 (1 внешняя ссылка) |
 | **Пятёрочка** | [`pyaterochka_collect_v3.py`](pyaterochka_collect_v3.py) | DOM + Camoufox, persistent-профиль | **10 380** (100 % с ценой) | 🟡 124 / 125 |
@@ -44,10 +44,11 @@
 > используйте `*_done.json` как чекпоинт и перезапускайте скрипт — состояние
 > переживает и капчу, и падение браузера.
 >
-> Детали Дикси лежат отдельно в `dixy_details.json`: собрано **3 302** из
-> 15 311 товаров, осталось **12 009**. Дозагрузка идёт через
-> [`dixy_details.py`](dixy_details.py); экспериментальный HTTP-вариант
-> [`dixy_details_http.py`](dixy_details_http.py) сейчас заблокирован Qrator.
+> Детали Дикси лежат отдельно в `dixy_details.json`: собрано **3 326** из
+> 15 311 товаров, осталось **11 985**. Дозагрузка идёт через
+> [`dixy_details.py`](dixy_details.py); HTTP-вариант
+> [`dixy_details_http.py`](dixy_details_http.py) работает, но требует
+> низкого темпа: после паузы 2–3 часа — 1 воркер и пауза 1,2–2 с.
 
 У сборщиков есть `*_links.json` (список категорий) и `*_done.json`
 (обработанные категории); у Дикси детали дополнительно копятся в
