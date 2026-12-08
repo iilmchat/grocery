@@ -21,7 +21,7 @@
   в Camoufox, прокручивают ленту до конца и читают карточки из HTML.
 
 Цифры ниже — последние контрольные значения локальных выгрузок: для
-Перекрёстка, Пятёрочки и Дикси — на **08.12.2026 11:05 MSK**, для остальных
+Перекрёстка, Пятёрочки и Дикси — на **08.12.2026 16:54 MSK**, для остальных
 сетей — на дату последнего прогона. Свежий снимок состояния и рисков — в
 [`docs/STATUS.md`](docs/STATUS.md).
 
@@ -31,9 +31,9 @@
 | :--- | :--- | :--- | ---: | :---: |
 | **Ашан** | [`auchan_collect.py`](auchan_collect.py) | API `/v3/catalog/products/` через Camoufox (Qrator) | **81 413** | ✅ |
 | **Глобус** | [`globus_collect.py`](globus_collect.py) | BFF API `catalog:product-list`, без браузера | **48 158** | ✅ |
-| **Дикси** | [`dixy_collect.py`](dixy_collect.py) | DOM + Camoufox, кнопка «Показать ещё» | **15 311** | 🟡 детали 3 283 / 15 311 |
+| **Дикси** | [`dixy_collect.py`](dixy_collect.py) | DOM + Camoufox, кнопка «Показать ещё» | **15 311** | 🟡 детали 3 302 / 15 311 |
 | **Чижик** | [`chizhik_collect.py`](chizhik_collect.py) | API `/delivery/api`, store `HBBN` | 3 231 | ✅ |
-| **Перекрёсток** | [`perekrestok_collect_v3.py`](perekrestok_collect_v3.py) | DOM + Camoufox, persistent-профиль, холодная шкала | **41 886** (41 868 с ценой) | 🟡 83 / 156 ссылок |
+| **Перекрёсток** | [`perekrestok_collect_v3.py`](perekrestok_collect_v3.py) | DOM + Camoufox, persistent-профиль, холодная шкала | **68 958** (68 927 с ценой) | ✅ 155 / 156 (1 внешняя ссылка) |
 | **Пятёрочка** | [`pyaterochka_collect_v3.py`](pyaterochka_collect_v3.py) | DOM + Camoufox, persistent-профиль | **10 380** (100 % с ценой) | 🟡 124 / 125 |
 | **Верный** | [`verno_collect.py`](verno_collect.py) | API приложения (JWT + `delivery_token`) | 4 320 в магазине | ✅ нужна SMS-авторизация |
 | **Магнит** | [`magnit_collect.py`](magnit_collect.py) | Webgate API сайта `magnit.ru`, без авторизации | 21 126 | ✅ |
@@ -44,8 +44,8 @@
 > используйте `*_done.json` как чекпоинт и перезапускайте скрипт — состояние
 > переживает и капчу, и падение браузера.
 >
-> Детали Дикси лежат отдельно в `dixy_details.json`: собрано **3 283** из
-> 15 311 товаров, осталось **12 028**. Дозагрузка идёт через
+> Детали Дикси лежат отдельно в `dixy_details.json`: собрано **3 302** из
+> 15 311 товаров, осталось **12 009**. Дозагрузка идёт через
 > [`dixy_details.py`](dixy_details.py); экспериментальный HTTP-вариант
 > [`dixy_details_http.py`](dixy_details_http.py) сейчас заблокирован Qrator.
 
@@ -62,7 +62,7 @@
 | Кому | Документ |
 | :--- | :--- |
 | Всем | [`docs/README.md`](docs/README.md) — хаб документации |
-| Всем | [`docs/STATUS.md`](docs/STATUS.md) — снимок состояния на 08.12.2026 11:05 MSK |
+| Всем | [`docs/STATUS.md`](docs/STATUS.md) — снимок состояния на 08.12.2026 16:54 MSK |
 | Пользователям | [`docs/COLLECTORS.md`](docs/COLLECTORS.md) — как запускать и что ждать от каждого сборщика |
 | Разработчикам | [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md) — формат выходных JSON |
 | Интеграция | [`docs/INTEGRATION_CATALOG_DESK.md`](docs/INTEGRATION_CATALOG_DESK.md) — поставка в Catalog Desk |

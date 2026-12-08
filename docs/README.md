@@ -4,7 +4,7 @@
 
 | Раздел | Содержание |
 | :--- | :--- |
-| [STATUS.md](STATUS.md) | Снимок состояния на **08.12.2026 11:05 MSK**: объёмы, прогресс, риски |
+| [STATUS.md](STATUS.md) | Снимок состояния на **08.12.2026 16:54 MSK**: объёмы, прогресс, риски |
 | [COLLECTORS.md](COLLECTORS.md) | По одному разделу на сеть: endpoint'ы, кеши, параметры, особенности запуска |
 | [DATA_SCHEMA.md](DATA_SCHEMA.md) | Общие и специфические поля выходных JSON, примеры записей |
 | [INTEGRATION_CATALOG_DESK.md](INTEGRATION_CATALOG_DESK.md) | Поставка снимков в Catalog Desk |
@@ -30,7 +30,7 @@
 1. **Каталог** — `dixy_products.json`, 15 311 строк. У каждой строки есть
    `product_id`; 153 ID были восстановлены детерминированно из URL
    (`tst… → ЦТ…`, отчёт `dixy_id_backfill_20261208.json`).
-2. **Детали** — `dixy_details.json`, 3 283 записи из 15 311. Чекпоинт —
+2. **Детали** — `dixy_details.json`, 3 302 записи из 15 311. Чекпоинт —
    `dixy_details_done.json`. Дозагрузка: `dixy_details.py` (Camoufox).
 3. **Резервный HTTP-путь** — `dixy_details_http.py`, докачка деталей без
    браузера. Сейчас Qrator отдаёт **403** после серии запросов; скрипт
