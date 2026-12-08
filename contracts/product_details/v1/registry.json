@@ -1,0 +1,74 @@
+{
+  "contract": "grocery.product-details",
+  "schema_version": "1.0.0",
+  "supported_schema_versions": ["1.0.0"],
+  "supported_schema_majors": ["1"],
+  "snapshot_id_policy": "uuid4",
+  "status": "active",
+  "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "envelope": "envelope.schema.json",
+  "common": "common.schema.json",
+  "canonical_retailer_keys": [
+    "auchan",
+    "chizhik",
+    "dixy",
+    "globus",
+    "magnit",
+    "perekrestok",
+    "pyaterochka",
+    "tvoydom",
+    "verny"
+  ],
+  "retailer_aliases": {
+    "5ka": "pyaterochka",
+    "verno": "verny",
+    "x5": "pyaterochka"
+  },
+  "retailer_contracts": {
+    "auchan": "retailers/auchan.schema.json",
+    "chizhik": "retailers/chizhik.schema.json",
+    "dixy": "retailers/dixy.schema.json",
+    "globus": "retailers/globus.schema.json",
+    "magnit": "retailers/magnit.schema.json",
+    "perekrestok": "retailers/perekrestok.schema.json",
+    "pyaterochka": "retailers/pyaterochka.schema.json",
+    "tvoydom": "retailers/tvoydom.schema.json",
+    "verny": "retailers/verny.schema.json"
+  },
+  "allowed_currencies": ["RUB"],
+  "source_domains": {
+    "auchan": ["auchan.ru", "www.auchan.ru"],
+    "chizhik": ["chizhik.club", "app.chizhik.club", "catalog-images.x5static.net"],
+    "dixy": ["dixy.ru", "www.dixy.ru"],
+    "globus": ["globus.ru", "online.globus.ru", "image.globus.ru"],
+    "magnit": ["magnit.ru", "www.magnit.ru", "images-foodtech.magnit.ru"],
+    "perekrestok": ["perekrestok.ru", "www.perekrestok.ru", "catalog-images.x5static.net"],
+    "pyaterochka": ["5ka.ru", "www.5ka.ru", "catalog-images.x5static.net"],
+    "tvoydom": ["tvoydom.ru", "www.tvoydom.ru"],
+    "verny": ["verno-dostavka.ru", "www.verno-dostavka.ru", "app.verno-dostavka.ru"]
+  },
+  "hash": {
+    "algorithm": "sha256",
+    "canonicalization": "grocery-json-c14n-v1",
+    "excluded_paths": ["$.integrity.snapshot_hash"]
+  },
+  "collection_statuses": [
+    "success",
+    "partial",
+    "not_found",
+    "identity_unresolved",
+    "blocked",
+    "parse_error",
+    "unsupported",
+    "rate_limited",
+    "network_error"
+  ],
+  "presence_states": [
+    "present",
+    "missing_in_source",
+    "unknown",
+    "not_applicable",
+    "not_extracted",
+    "extraction_error"
+  ]
+}

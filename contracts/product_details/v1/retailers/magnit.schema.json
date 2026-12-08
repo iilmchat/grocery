@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grocery.local/contracts/product-details/v1/retailers/magnit.schema.json",
+  "title": "Magnit retailer payload v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["retailer_key", "source_price_mapping", "source_record", "store_code"],
+  "properties": {
+    "retailer_key": { "const": "magnit" },
+    "source_price_mapping": { "$ref": "../common.schema.json#/$defs/sourcePriceMapping" },
+    "source_record": { "$ref": "../common.schema.json#/$defs/rawRecord" },
+    "category_id": { "type": ["string", "null"], "maxLength": 64 },
+    "store_code": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "stock_limit": { "type": ["integer", "null"], "minimum": 0 },
+    "rating": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/decimalString" },
+        { "type": "null" }
+      ]
+    },
+    "promo_old_price": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+        { "type": "null" }
+      ]
+    },
+    "seo_code": { "type": ["string", "null"], "maxLength": 500 },
+    "gallery_urls": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "../common.schema.json#/$defs/url" },
+      "maxItems": 100
+    }
+  }
+}

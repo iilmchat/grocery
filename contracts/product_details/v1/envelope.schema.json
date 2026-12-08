@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grocery.local/contracts/product-details/v1/envelope.schema.json",
+  "title": "Grocery product details snapshot envelope v1",
+  "description": "Retailer-independent envelope for a product details snapshot. Retailer-specific additions live in retailer_payload and are bound by retailer_key.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "schema_version",
+    "collector_version",
+    "retailer_key",
+    "snapshot_id",
+    "collected_at",
+    "identity",
+    "store_context",
+    "source",
+    "product",
+    "price_observations",
+    "condition_evidence",
+    "availability",
+    "assets",
+    "retailer_payload",
+    "collection_status",
+    "diagnostics",
+    "evidence",
+    "integrity"
+  ],
+  "properties": {
+    "contract": {
+      "type": "string",
+      "const": "grocery.product-details"
+    },
+    "schema_version": {
+      "type": "string",
+      "description": "SemVer contract version. MAJOR identifies the reader branch; the supported full versions are listed in registry.json.",
+      "$ref": "common.schema.json#/$defs/semver"
+    },
+    "collector_version": {
+      "$ref": "common.schema.json#/$defs/semver"
+    },
+    "retailer_key": {
+      "$ref": "common.schema.json#/$defs/retailerKey"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "description": "UUIDv4 identifying one collection attempt (ADR-6). A retry gets a new UUID; this is not the content hash.",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "collected_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "identity": {
+      "$ref": "common.schema.json#/$defs/identity"
+    },
+    "store_context": {
+      "$ref": "common.schema.json#/$defs/storeContext"
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/sourceInfo"
+    },
+    "product": {
+      "description": "Full product object, or null for a failed collection snapshot (not_found/blocked/parse_error/...).",
+      "anyOf": [
+        { "$ref": "common.schema.json#/$defs/product" },
+        { "type": "null" }
+      ]
+    },
+    "price_observations": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/priceObservation"
+      },
+      "maxItems": 200
+    },
+    "condition_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/conditionEvidence"
+      },
+      "maxItems": 100
+    },
+    "availability": {
+      "$ref": "common.schema.json#/$defs/availability"
+    },
+    "assets": {
+      "$ref": "common.schema.json#/$defs/assetsField"
+    },
+    "retailer_payload": {
+      "type": "object",
+      "description": "Shape is selected by retailer_key via the allOf branches below."
+    },
+    "collection_status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "partial",
+        "not_found",
+        "identity_unresolved",
+        "blocked",
+        "parse_error",
+        "unsupported",
+        "rate_limited",
+        "network_error"
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/diagnostic"
+      },
+      "maxItems": 200
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidenceItem"
+      },
+      "maxItems": 500
+    },
+    "raw_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/rawEvidenceItem"
+      },
+      "maxItems": 20
+    },
+    "integrity": {
+      "$ref": "common.schema.json#/$defs/integrity"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "retailer_key": { "const": "auchan" } },
+        "required": ["retailer_key"]
+      },
+      "then": {
+        "properties": {
+          "retailer_payload": {
+            "$ref": "retailers/auchan.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "retailer_key": { "const": "chizhik" } },
+        "required": ["retailer_key"]
+      },
+      "then": {
+        "properties": {
+          "retailer_payload": {
+            "$ref": "retailers/chizhik.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "retailer_key": { "const": "dixy" } },
+        "required": ["retailer_key"]
+      },
+      "then": {
+        "properties": {
+          "retailer_payload": {
+            "$ref": "retailers/dixy.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "retailer_key": { "const": "globus" } },
+        "required": ["retailer_key"]
+      },
+      "then": {
+        "properties": {
+          "retailer_payload": {
+            "$ref": "retailers/globus.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "retailer_key": { "const": "magnit" } },
+        "required": ["retailer_key"]
+      },
+      "then": {
+        "properties": {
+          "retailer_payload": {
+            "$ref": "retailers/magnit.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "retailer_key": { "const": "perekrestok" } },
+        "required": ["retailer_key"]
+      },
+      "then": {
+        "properties": {
+          "retailer_payload": {
+            "$ref": "retailers/perekrestok.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "retailer_key": { "const": "pyaterochka" } },
+        "required": ["retailer_key"]
+      },
+      "then": {
+        "properties": {
+          "retailer_payload": {
+            "$ref": "retailers/pyaterochka.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "retailer_key": { "const": "tvoydom" } },
+        "required": ["retailer_key"]
+      },
+      "then": {
+        "properties": {
+          "retailer_payload": {
+            "$ref": "retailers/tvoydom.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "retailer_key": { "const": "verny" } },
+        "required": ["retailer_key"]
+      },
+      "then": {
+        "properties": {
+          "retailer_payload": {
+            "$ref": "retailers/verny.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

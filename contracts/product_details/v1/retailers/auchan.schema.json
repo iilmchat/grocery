@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grocery.local/contracts/product-details/v1/retailers/auchan.schema.json",
+  "title": "Auchan retailer payload v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["retailer_key", "source_price_mapping", "source_record", "product_code"],
+  "properties": {
+    "retailer_key": { "const": "auchan" },
+    "source_price_mapping": { "$ref": "../common.schema.json#/$defs/sourcePriceMapping" },
+    "source_record": { "$ref": "../common.schema.json#/$defs/rawRecord" },
+    "product_code": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "price_per": {
+      "type": ["string", "null"],
+      "enum": ["weight_kg", "item", "piece", "weight_100g", "liter", "unknown", null]
+    },
+    "discount_percent": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "rating": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/decimalString" },
+        { "type": "null" }
+      ]
+    },
+    "reviews_count": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "badges": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 100 },
+      "maxItems": 100
+    },
+    "stock_not_available": { "type": ["boolean", "null"] },
+    "merchant_id": { "type": ["integer", "null"], "minimum": 0 }
+  }
+}

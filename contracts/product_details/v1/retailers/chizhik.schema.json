@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grocery.local/contracts/product-details/v1/retailers/chizhik.schema.json",
+  "title": "Chizhik retailer payload v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["retailer_key", "source_price_mapping", "source_record", "plu", "store_id"],
+  "properties": {
+    "retailer_key": { "const": "chizhik" },
+    "source_price_mapping": { "$ref": "../common.schema.json#/$defs/sourcePriceMapping" },
+    "source_record": { "$ref": "../common.schema.json#/$defs/rawRecord" },
+    "plu": { "type": "integer", "minimum": 1 },
+    "store_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "price_regular": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+        { "type": "null" }
+      ]
+    },
+    "promo_price": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+        { "type": "null" }
+      ]
+    },
+    "promo_source_field": {
+      "type": ["string", "null"],
+      "enum": ["discount", "cpd_promo_price", "markdown", "unknown", null]
+    },
+    "promo_label": { "type": ["string", "null"], "maxLength": 300 },
+    "stock_limit": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/decimalString" },
+        { "type": "null" }
+      ]
+    },
+    "max_qty_per_order": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/decimalString" },
+        { "type": "null" }
+      ]
+    },
+    "orange_loyalty_points": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "property_clarification": { "type": ["string", "null"], "maxLength": 500 },
+    "uom": { "type": ["string", "null"], "maxLength": 64 },
+    "rating_average": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/decimalString" },
+        { "type": "null" }
+      ]
+    },
+    "rates_count": { "type": ["integer", "null"], "minimum": 0 }
+  }
+}

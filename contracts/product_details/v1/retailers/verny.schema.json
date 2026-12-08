@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grocery.local/contracts/product-details/v1/retailers/verny.schema.json",
+  "title": "Verny retailer payload v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["retailer_key", "source_price_mapping", "source_record", "store_id"],
+  "properties": {
+    "retailer_key": { "const": "verny" },
+    "source_price_mapping": { "$ref": "../common.schema.json#/$defs/sourcePriceMapping" },
+    "source_record": { "$ref": "../common.schema.json#/$defs/rawRecord" },
+    "item_code": { "type": ["string", "null"], "maxLength": 200 },
+    "category_uuid": { "type": ["string", "null"], "maxLength": 200 },
+    "unit": { "type": ["string", "null"], "maxLength": 64 },
+    "source_unit": { "type": ["string", "null"], "maxLength": 64 },
+    "price_for_unit": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+        { "type": "null" }
+      ]
+    },
+    "store_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "weight_price_normalized": { "type": "boolean" },
+    "normalization": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from_unit", "to_unit", "factor", "basis"],
+          "properties": {
+            "from_unit": { "type": "string", "maxLength": 32 },
+            "to_unit": { "type": "string", "maxLength": 32 },
+            "factor": { "$ref": "../common.schema.json#/$defs/positiveDecimalString" },
+            "basis": { "type": "string", "minLength": 1, "maxLength": 500 }
+          }
+        },
+        { "type": "null" }
+      ]
+    }
+  }
+}

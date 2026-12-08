@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grocery.local/contracts/product-details/v1/retailers/tvoydom.schema.json",
+  "title": "Tvoy Dom retailer payload v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["retailer_key", "source_price_mapping", "source_record"],
+  "properties": {
+    "retailer_key": { "const": "tvoydom" },
+    "source_price_mapping": { "$ref": "../common.schema.json#/$defs/sourcePriceMapping" },
+    "source_record": { "$ref": "../common.schema.json#/$defs/rawRecord" },
+    "code": { "type": ["string", "null"], "maxLength": 200 },
+    "section_id": { "type": ["integer", "null"], "minimum": 0 },
+    "barcodes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[0-9]{8,14}$" },
+      "maxItems": 20
+    },
+    "measure": { "type": ["string", "null"], "maxLength": 64 },
+    "discount": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "regular_price": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+        { "type": "null" }
+      ]
+    },
+    "promo_price": {
+      "anyOf": [
+        { "$ref": "../common.schema.json#/$defs/positiveMoneyString" },
+        { "type": "null" }
+      ]
+    },
+    "available_shops": { "type": ["integer", "null"], "minimum": 0 },
+    "stock_limit": { "type": ["integer", "null"], "minimum": 0 },
+    "rating": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": { "$ref": "../common.schema.json#/$defs/decimalString" },
+            "max": { "type": ["integer", "null"], "minimum": 1 },
+            "count": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        { "type": "null" }
+      ]
+    }
+  }
+}
