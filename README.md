@@ -20,7 +20,10 @@
 - **DOM-сборщики** (`dixy`, `pyaterochka`, `perekrestok`) — открывают страницы
   в Camoufox, прокручивают ленту до конца и читают карточки из HTML.
 
-Цифры ниже — контрольные значения локальных выгрузок на **27.11.2026**.
+Цифры ниже — последние контрольные значения локальных выгрузок: для
+Перекрёстка, Пятёрочки и Дикси — на **08.12.2026 11:05 MSK**, для остальных
+сетей — на дату последнего прогона. Свежий снимок состояния и рисков — в
+[`docs/STATUS.md`](docs/STATUS.md).
 
 ## Поддерживаемые сети
 
@@ -28,21 +31,29 @@
 | :--- | :--- | :--- | ---: | :---: |
 | **Ашан** | [`auchan_collect.py`](auchan_collect.py) | API `/v3/catalog/products/` через Camoufox (Qrator) | **81 413** | ✅ |
 | **Глобус** | [`globus_collect.py`](globus_collect.py) | BFF API `catalog:product-list`, без браузера | **48 158** | ✅ |
-| **Дикси** | [`dixy_collect.py`](dixy_collect.py) | DOM + Camoufox, кнопка «Показать ещё» | 9 959 | 🟡 базовый сбор |
+| **Дикси** | [`dixy_collect.py`](dixy_collect.py) | DOM + Camoufox, кнопка «Показать ещё» | **15 311** | 🟡 детали 3 283 / 15 311 |
 | **Чижик** | [`chizhik_collect.py`](chizhik_collect.py) | API `/delivery/api`, store `HBBN` | 3 231 | ✅ |
-| **Перекрёсток** | [`perekrestok_collect_v2.py`](perekrestok_collect_v2.py) | DOM + Camoufox, persistent-профиль | 2 754 | 🟡 капча |
-| **Пятёрочка** | [`pyaterochka_collect_v2.py`](pyaterochka_collect_v2.py) | DOM + Camoufox, persistent-профиль | 2 142 | 🟡 капча |
+| **Перекрёсток** | [`perekrestok_collect_v3.py`](perekrestok_collect_v3.py) | DOM + Camoufox, persistent-профиль, холодная шкала | **41 886** (41 868 с ценой) | 🟡 83 / 156 ссылок |
+| **Пятёрочка** | [`pyaterochka_collect_v3.py`](pyaterochka_collect_v3.py) | DOM + Camoufox, persistent-профиль | **10 380** (100 % с ценой) | 🟡 124 / 125 |
 | **Верный** | [`verno_collect.py`](verno_collect.py) | API приложения (JWT + `delivery_token`) | 4 320 в магазине | ✅ нужна SMS-авторизация |
 | **Магнит** | [`magnit_collect.py`](magnit_collect.py) | Webgate API сайта `magnit.ru`, без авторизации | 21 126 | ✅ |
 | **Твой дом** | [`tvoydom_collect.py`](tvoydom_collect.py) | внутренний API `tvoydom.ru/api/internal/catalog/` | 44 094 | ✅ |
 
-> Статус 🟡 означает: сборщик рабочий, но полный прогон упирается в капчу
-> или в незавершённую дозагрузку категорий. Для «полного» прогона используйте
-> `*_done.json` как чекпоинт и перезапускайте скрипт.
+> Статус 🟡 означает: сборщик рабочий, но полный прогон упирается в капчу,
+> мягкий бан или незавершённую дозагрузку категорий. Для «полного» прогона
+> используйте `*_done.json` как чекпоинт и перезапускайте скрипт — состояние
+> переживает и капчу, и падение браузера.
+>
+> Детали Дикси лежат отдельно в `dixy_details.json`: собрано **3 283** из
+> 15 311 товаров, осталось **12 028**. Дозагрузка идёт через
+> [`dixy_details.py`](dixy_details.py); экспериментальный HTTP-вариант
+> [`dixy_details_http.py`](dixy_details_http.py) сейчас заблокирован Qrator.
 
-Каждому API-сборщику соответствует `*_links.json` (список категорий) и
-`*_done.json` (обработанные категории). Профили браузера (`profile_*`) и
-сами выгрузки в Git **не коммитятся** — см. [`.gitignore`](.gitignore).
+У сборщиков есть `*_links.json` (список категорий) и `*_done.json`
+(обработанные категории); у Дикси детали дополнительно копятся в
+`dixy_details.json` с чекпоинтом `dixy_details_done.json`. Профили браузера
+(`profile_*`) и сами выгрузки в Git **не коммитятся** — см.
+[`.gitignore`](.gitignore).
 
 ---
 
@@ -51,9 +62,11 @@
 | Кому | Документ |
 | :--- | :--- |
 | Всем | [`docs/README.md`](docs/README.md) — хаб документации |
+| Всем | [`docs/STATUS.md`](docs/STATUS.md) — снимок состояния на 08.12.2026 11:05 MSK |
 | Пользователям | [`docs/COLLECTORS.md`](docs/COLLECTORS.md) — как запускать и что ждать от каждого сборщика |
 | Разработчикам | [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md) — формат выходных JSON |
 | Интеграция | [`docs/INTEGRATION_CATALOG_DESK.md`](docs/INTEGRATION_CATALOG_DESK.md) — поставка в Catalog Desk |
+| Контракты карточек | [`docs/product_details/README.md`](docs/product_details/README.md) — JSON snapshots v1 для 9 сетей |
 | История версий | [`CHANGELOG.md`](CHANGELOG.md) |
 
 ---
@@ -104,8 +117,13 @@ python auchan_collect.py
 # Остальные сети
 python chizhik_collect.py
 python dixy_collect.py
-python pyaterochka_collect_v2.py
-python perekrestok_collect_v2.py
+python pyaterochka_collect_v3.py
+python perekrestok_collect_v3.py
+
+# Дикси: детали карточек (резюм по dixy_details_done.json)
+python dixy_details.py
+# резервный HTTP-вариант; запускать только после снятия блокировки Qrator
+# python dixy_details_http.py
 
 # Верный: один раз авторизоваться по SMS, затем собрать
 python verno_login.py
@@ -155,6 +173,22 @@ Camoufox с сохранением кук в `profile_auchan/`.
 (`article` у Дикси, `[data-qa^="product-card-"]` у X5) и прокручивают до
 упора. У Пятёрочки и Перекрёстка есть отдельные `warmup_5ka.py` /
 `warmup_pk.py` для прогрева профиля перед сбором.
+
+Канонические сборщики X5 — `pyaterochka_collect_v3.py` и
+`perekrestok_collect_v3.py`. Они держат один браузер на сессию и умеют
+переживать капчу и падение браузера без потери чекпоинта:
+
+- **капча** — данные сохраняются, браузер закрывается, пауза, повтор;
+- **мягкий бан** (пустые каталоги без капчи) — сессия закрывается, пауза по
+  «холодной шкале»;
+- **смерть браузера** (`TargetClosedError`) — состояние уже на диске,
+  сессия перезапускается через 90 секунд.
+
+У Перекрёстка холодная шкала — **20 → 40 → 80 → 120 минут**
+(`COLD_BASE_SEC = 1200`, `COLD_MAX_SEC = 7200`): пауза считается в `main()`
+и живёт сквозь перезапуски сессий, а после любой успешной категории
+`cold_streak` сбрасывается. Профиль задаётся переменной окружения
+`PK_PROFILE` (по умолчанию `profile_pk`).
 
 ### Формат результата
 
@@ -231,7 +265,11 @@ python build_category_names.py --chain tvoydom
 | Симптом | Причина | Лечение |
 | :--- | :--- | :--- |
 | `Unable to create a ZSTDSeekContext` | битый/неиндексированный `fpgen/data/values.dat.zst` | `python fix_fpgen.py` |
-| `captcha` в HTML, 0 карточек | X5 поставила капчу на профиль | прогреть `warmup_5ka.py` / `warmup_pk.py`, повторить позже |
+| `captcha` в HTML, 0 карточек | X5 поставила капчу на профиль | решить капчу в видимом окне; затем `warmup_5ka.py` / `warmup_pk.py`, повторить позже |
+| «Проблемы со связью» у 5ka | жёсткий бан X5 по IP, паузы не помогают | остановить прогон, сменить IP и дать профилю остыть 2–3 часа |
+| Перекрёсток: серия `[cold]` | мягкий бан без капчи (3 пустые категории подряд) | не трогать: шкала сама даёт 20 → 40 → 80 → 120 мин; после успешной категории счётчик сбрасывается |
+| Категория помечена done, но «новых 0» | товары могли прийти под родительским хабом | не считать это доказательством пустой страницы; сверять с родителем |
+| `dixy_details_http.py` получает 403 | Qrator блокирует HTTP после серии запросов | не запускать до снятия блока; использовать Camoufox-вариант `dixy_details.py` |
 | Ашан отдаёт 401 | Qrator не пропустил новый профиль | удалить `profile_auchan/`, заново пройти челлендж в браузере |
 | `PermissionError` при перезаписи JSON | другой процесс держит файл открытым | дождаться окончания второго прогона; в сборщиках есть ретрай |
 | Сбор оборвался на середине | таймаут/падение сети | просто запустить скрипт ещё раз — продолжит с `*_done.json` |

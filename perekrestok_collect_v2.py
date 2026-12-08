@@ -257,7 +257,10 @@ async def main():
 
                 captcha, title = await is_captcha(page)
                 if captcha:
-                    print(f"[!] {slug}: капча (title={title!r}) — пауза 10 мин, повторю категорию")
+                    json.dump(list(seen.values()), open(OUT, "w", encoding="utf-8"),
+                              ensure_ascii=False, indent=2)
+                    print(f"[!] капча (title='{title}') — данные сохранены, пауза 10 мин")
+
                     resumed = False
                     for attempt in range(3):
                         await asyncio.sleep(600)
@@ -275,6 +278,12 @@ async def main():
 
                 cards = await scroll_collect(page)
             except Exception as e:
+                if "TargetClosed" in type(e).__name__:
+                    print(f"[!!] браузер закрылся ({type(e).__name__}) — сохраняю и выхожу")
+                    json.dump(list(seen.values()), open(OUT, "w", encoding="utf-8"),
+                              ensure_ascii=False, indent=2)
+                    json.dump(done, open(DONE_FILE, "w", encoding="utf-8"))
+                    raise
                 print(f"[!] {slug}: {type(e).__name__}: {str(e)[:100]} — пропускаю")
                 await asyncio.sleep(random.uniform(25, 45))
                 continue
