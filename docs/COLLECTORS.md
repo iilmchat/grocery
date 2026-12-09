@@ -261,6 +261,11 @@ done = **124 / 125**. Не закрыта только
 
 Кеши: `pyaterochka_links.json`, `pyaterochka_done.json`, `profile_5ka/`.
 
+Для точечной проверки спорной категории есть `probe_5ka_category.py`:
+открывает страницу в `profile_5ka`, прокручивает, печатает заголовок,
+число карточек, catalog-ссылки и флаги капчи/заглушки/жёсткого блока,
+ничего не записывая в выгрузки.
+
 ## Перекрёсток — `perekrestok_collect_v3.py`
 
 **Тип:** DOM + Camoufox, persistent-профиль. **Результат:** `perekrestok_products.json`.
