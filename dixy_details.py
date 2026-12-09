@@ -1,3 +1,4 @@
+import argparse
 import asyncio
 import html
 import json
@@ -58,7 +59,7 @@ async def extract(page):
     return data
 
 
-async def main():
+async def main(limit=0, pause=PAUSE_SEC, visible=False):
     products = json.load(open(SOURCE, encoding="utf-8"))
     print(f"[source] товаров в базе: {len(products)}")
 
@@ -73,9 +74,11 @@ async def main():
     recovered = {}   # url -> настоящий ID со страницы (живёт вне сессии)
 
     try:
-        async with AsyncCamoufox(headless=True, i_know_what_im_doing=True) as browser:
+        async with AsyncCamoufox(headless=not visible,
+                                 i_know_what_im_doing=True) as browser:
             page = await browser.new_page()
             err_streak = 0
+            processed = 0
 
             for i, prod in enumerate(products, 1):
                 pid = str(prod.get("product_id") or "")
@@ -83,6 +86,10 @@ async def main():
                 done_key = pid or url_key(url)   # без ID ключом становится слаг из URL
                 if not url or done_key in done:
                     continue
+                if limit and processed >= limit:
+                    print(f"[limit] обработано {processed} товаров — стоп")
+                    break
+                processed += 1
 
                 try:
                     await page.goto(url, wait_until="domcontentloaded", timeout=60000)
@@ -138,7 +145,7 @@ async def main():
 
                 if not pid:
                     print(f"[~] {url}: нет ни product_id, ни sku — не помечаю done")
-                    await asyncio.sleep(PAUSE_SEC)
+                    await asyncio.sleep(pause)
                     continue
 
                 # крошки: "Каталог < Категория > Подкатегория"
@@ -157,7 +164,7 @@ async def main():
 
                 if not item.get("name"):
                     print(f"[~] {pid}: ld есть, имени нет — не помечаю done")
-                    await asyncio.sleep(PAUSE_SEC)
+                    await asyncio.sleep(pause)
                     continue
 
                 details[pid] = item
@@ -171,7 +178,7 @@ async def main():
                     print(f"[+] {i}/{len(products)} всего деталей {len(details)} "
                           f"[checkpoint]")
 
-                await asyncio.sleep(PAUSE_SEC)
+                await asyncio.sleep(pause)
 
     finally:
         # пишем хвост при любом исходе: и после break по ошибкам,
@@ -200,7 +207,18 @@ async def main():
 # === КОНЕЦ ФАЙЛА: если видишь эту строку, хвост скопировался целиком ===
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=0,
+                        help="обработать не больше N товаров (0 — все)")
+    parser.add_argument("--pause", type=float, default=PAUSE_SEC,
+                        help=f"пауза между товарами, сек (по умолчанию {PAUSE_SEC})")
+    parser.add_argument("--visible", action="store_true",
+                        help="показать окно браузера (по умолчанию headless)")
+    args = parser.parse_args()
+    if args.limit < 0 or args.pause < 0:
+        parser.error("--limit и --pause должны быть >= 0")
     try:
-        asyncio.run(main())
+        asyncio.run(main(limit=args.limit, pause=args.pause,
+                         visible=args.visible))
     except KeyboardInterrupt:
         print("\n[stop] остановлено вручную — состояние сохранено")
