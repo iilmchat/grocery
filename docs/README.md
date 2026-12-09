@@ -30,12 +30,12 @@
 1. **Каталог** — `dixy_products.json`, 15 311 строк. У каждой строки есть
    `product_id`; 153 ID были восстановлены детерминированно из URL
    (`tst… → ЦТ…`, отчёт `dixy_id_backfill_20261208.json`).
-2. **Детали** — `dixy_details.json`, 3 339 записей из 15 311; осталось
-   11 972. Чекпоинт — `dixy_details_done.json`. Дозагрузка:
-   `dixy_details.py` (Camoufox) или API-канал.
-3. **Плейн-HTTP** — `dixy_details_http.py`. После 13–24 запросов Qrator
-   отдаёт **403** даже в 1 воркер с паузой 0,8–1,2 с; для массового
-   добора не годится, только для точечных проверок.
+2. **Детали** — `dixy_details.json`, 3 356 записей из 15 311; осталось
+   11 955. Чекпоинт — `dixy_details_done.json`. Дозагрузка:
+   `dixy_details.py` (Camoufox) или API с куками из браузера.
+3. **Плейн-HTTP** — `dixy_details_http.py` и `dixy_details_api.py`.
+   Оба блокируются Qrator после 15–35 запросов в серии; для массового
+   добора не годятся, только для точечных проверок.
 
 Целостность ID проверяет `audit_ids.py`; свежий отчёт —
 [`reports/id_integrity_2026-12-08.md`](../reports/id_integrity_2026-12-08.md).
