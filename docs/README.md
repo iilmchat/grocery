@@ -30,9 +30,9 @@
 1. **Каталог** — `dixy_products.json`, 15 311 строк. У каждой строки есть
    `product_id`; 153 ID были восстановлены детерминированно из URL
    (`tst… → ЦТ…`, отчёт `dixy_id_backfill_20261208.json`).
-2. **Детали** — `dixy_details.json`, 3 359 записей из 15 311; осталось
-   11 952. Чекпоинт — `dixy_details_done.json`. Дозагрузка:
-   `dixy_details.py` (Camoufox) или API с куками из браузера.
+2. **Детали** — `dixy_details.json`, 3 533 записей из 15 311; осталось
+   11 778. Чекпоинт — `dixy_details_done.json`. Дозагрузка:
+   `dixy_details.py` (Camoufox) с домашнего IP/без VPN.
 3. **Плейн-HTTP** — `dixy_details_http.py` и `dixy_details_api.py`.
    Оба блокируются Qrator после 15–35 запросов в серии; для массового
    добора не годятся, только для точечных проверок.
