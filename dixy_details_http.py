@@ -8,6 +8,7 @@
 Запуск:
     python dixy_details_http.py --limit 5 --dry-run
     python dixy_details_http.py
+    python dixy_details_http.py --workers 1 --pause-min 0.8 --pause-max 1.2
 """
 import argparse
 import asyncio
@@ -272,7 +273,8 @@ def merge_source_from_details(details, do_write=True):
     return merged
 
 
-async def run(tasks, details, done, workers, dry_run=False):
+async def run(tasks, details, done, workers, dry_run=False,
+              pause_min=PAUSE_MIN, pause_max=PAUSE_MAX):
     queue: asyncio.Queue = asyncio.Queue()
     for task in tasks:
         queue.put_nowait(task)
@@ -433,7 +435,7 @@ async def run(tasks, details, done, workers, dry_run=False):
             if count % CHECKPOINT_EVERY == 0:
                 await checkpoint(force=True)
 
-            await asyncio.sleep(random.uniform(PAUSE_MIN, PAUSE_MAX))
+            await asyncio.sleep(random.uniform(pause_min, pause_max))
 
     started = time.time()
     await asyncio.gather(*(worker(i) for i in range(workers)))
@@ -454,7 +456,8 @@ async def async_main(args):
     tasks = build_tasks(products, details)
     if args.limit:
         tasks = tasks[:args.limit]
-    print(f"[tasks] к дозагрузке: {len(tasks)} (workers={args.workers})")
+    print(f"[tasks] к дозагрузке: {len(tasks)} (workers={args.workers}, "
+          f"пауза {args.pause_min}–{args.pause_max} с)")
     if not tasks:
         print("[done] дозагружать нечего")
         if not args.no_merge:
@@ -466,7 +469,8 @@ async def async_main(args):
         backup_inputs()
 
     state, failed_rows, recovered, elapsed = await run(
-        tasks, details, done, args.workers, dry_run=args.dry_run)
+        tasks, details, done, args.workers, dry_run=args.dry_run,
+        pause_min=args.pause_min, pause_max=args.pause_max)
 
     if args.dry_run:
         print(f"[dry-run] ok={state['ok']}, failed={state['failed']}, "
@@ -490,9 +494,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--workers", type=int, default=WORKERS)
+    parser.add_argument("--pause-min", type=float, default=PAUSE_MIN,
+                        help=f"минимальная пауза между товарами, сек (по умолчанию {PAUSE_MIN})")
+    parser.add_argument("--pause-max", type=float, default=PAUSE_MAX,
+                        help=f"максимальная пауза между товарами, сек (по умолчанию {PAUSE_MAX})")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-merge", action="store_true")
     args = parser.parse_args()
+    if args.pause_min < 0 or args.pause_max < 0 or args.pause_min > args.pause_max:
+        parser.error("нужно 0 <= --pause-min <= --pause-max")
     try:
         raise SystemExit(asyncio.run(async_main(args)))
     except KeyboardInterrupt:
